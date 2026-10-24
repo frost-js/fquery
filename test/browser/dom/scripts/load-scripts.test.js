@@ -1,5 +1,6 @@
 import { expect, test } from '#test';
 import { getScriptIntegrity } from '../../../support/assets.js';
+import { getUrlPattern } from '../../../support/urls.js';
 
 test.describe('#loadScripts', () => {
     test.describe('attributes', () => {
@@ -62,17 +63,17 @@ test.describe('#loadScripts', () => {
             [
                 'without a query string',
                 ['assets/test.js', 'assets/test2.js'],
-                /^http:\/\/localhost:3001\/assets\/test\.js\?_=\d+$/,
-                /^http:\/\/localhost:3001\/assets\/test2\.js\?_=\d+$/,
+                /\/assets\/test\.js\?_=\d+$/,
+                /\/assets\/test2\.js\?_=\d+$/,
             ],
             [
                 'with an existing query string',
                 ['assets/test.js?test=1', 'assets/test2.js?test=2'],
-                /^http:\/\/localhost:3001\/assets\/test\.js\?test=1&_=\d+$/,
-                /^http:\/\/localhost:3001\/assets\/test2\.js\?test=2&_=\d+$/,
+                /\/assets\/test\.js\?test=1&_=\d+$/,
+                /\/assets\/test2\.js\?test=2&_=\d+$/,
             ],
         ]) {
-            test(`loads scripts without cache ${name}`, async ({ page }) => {
+            test(`loads scripts without cache ${name}`, async ({ baseURL, page }) => {
                 await page.evaluate((urls) => {
                     $.loadScripts(urls, { cache: false });
                 }, urls);
@@ -82,8 +83,8 @@ test.describe('#loadScripts', () => {
                 const secondSrc = await scripts.nth(1).getAttribute('src');
 
                 await expect(scripts).toHaveCount(2);
-                expect(firstSrc).toMatch(expectedFirst);
-                expect(secondSrc).toMatch(expectedSecond);
+                expect(firstSrc).toMatch(getUrlPattern(baseURL, expectedFirst));
+                expect(secondSrc).toMatch(getUrlPattern(baseURL, expectedSecond));
             });
         }
     });

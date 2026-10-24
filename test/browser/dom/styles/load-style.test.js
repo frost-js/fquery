@@ -1,4 +1,5 @@
 import { expect, test } from '#test';
+import { getUrlPattern } from '../../../support/urls.js';
 
 test.describe('#loadStyle', () => {
     test.beforeEach(async ({ page }) => {
@@ -43,15 +44,15 @@ test.describe('#loadStyle', () => {
             [
                 'without a query string',
                 'assets/test.css',
-                /^http:\/\/localhost:3001\/assets\/test\.css\?_=\d+$/,
+                /\/assets\/test\.css\?_=\d+$/,
             ],
             [
                 'with an existing query string',
                 'assets/test.css?test=1',
-                /^http:\/\/localhost:3001\/assets\/test\.css\?test=1&_=\d+$/,
+                /\/assets\/test\.css\?test=1&_=\d+$/,
             ],
         ]) {
-            test(`loads a stylesheet without cache ${name}`, async ({ page }) => {
+            test(`loads a stylesheet without cache ${name}`, async ({ baseURL, page }) => {
                 await page.evaluate((url) => {
                     $.loadStyle(url, null, { cache: false });
                 }, url);
@@ -60,13 +61,13 @@ test.describe('#loadStyle', () => {
                 const href = await link.getAttribute('href');
 
                 await expect(link).toHaveCount(1);
-                expect(href).toMatch(expected);
+                expect(href).toMatch(getUrlPattern(baseURL, expected));
             });
         }
     });
 
     test.describe('contexts', () => {
-        test('loads a stylesheet without cache using the document base URL', async ({ page }) => {
+        test('loads a stylesheet without cache using the document base URL', async ({ baseURL, page }) => {
             await page.evaluate(() => {
                 document.head.innerHTML = '<base href="/assets/">';
                 $.loadStyle('test.css?test=1', null, { cache: false });
@@ -76,15 +77,15 @@ test.describe('#loadStyle', () => {
             const href = await link.getAttribute('href');
 
             await expect(link).toHaveCount(1);
-            expect(href).toMatch(/^http:\/\/localhost:3001\/assets\/test\.css\?test=1&_=\d+$/);
+            expect(href).toMatch(getUrlPattern(baseURL, /\/assets\/test\.css\?test=1&_=\d+$/));
         });
 
-        test('loads a stylesheet without cache in a context with a different base URL', async ({ page }) => {
+        test('loads a stylesheet without cache in a context with a different base URL', async ({ baseURL, page }) => {
             await page.evaluate(() => {
                 const iframe = document.createElement('iframe');
                 document.body.appendChild(iframe);
                 const context = iframe.contentDocument;
-                context.head.innerHTML = '<base href="http://localhost:3001/assets/">';
+                context.head.innerHTML = `<base href="${location.origin}/assets/">`;
                 $.loadStyle('test.css?test=1', null, { cache: false, context });
             });
 
@@ -92,7 +93,7 @@ test.describe('#loadStyle', () => {
             const href = await link.getAttribute('href');
 
             await expect(link).toHaveCount(1);
-            expect(href).toMatch(/^http:\/\/localhost:3001\/assets\/test\.css\?test=1&_=\d+$/);
+            expect(href).toMatch(getUrlPattern(baseURL, /\/assets\/test\.css\?test=1&_=\d+$/));
         });
     });
 

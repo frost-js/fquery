@@ -1,7 +1,8 @@
 import { expect, test } from '#test';
+import { getUrlPattern } from '../../../support/urls.js';
 
 test.describe('#ajax', () => {
-    test('performs an AJAX request', async ({ page }) => {
+    test('performs an AJAX request', async ({ baseURL, page }) => {
         expect(await page.evaluate(async () => {
             const response = await $.ajax();
             response.xhr = response.xhr.data;
@@ -20,7 +21,7 @@ test.describe('#ajax', () => {
                 },
                 method: 'GET',
                 status: 200,
-                url: 'http://localhost:3001/',
+                url: new URL('/', baseURL).href,
             },
         });
     });
@@ -52,7 +53,7 @@ test.describe('#ajax', () => {
             });
         });
 
-        test('performs an AJAX request with a relative URL and data', async ({ page }) => {
+        test('performs an AJAX request with a relative URL and data', async ({ baseURL, page }) => {
             expect(await page.evaluate(async () => {
                 window.history.replaceState(null, '', '/app/');
 
@@ -79,12 +80,12 @@ test.describe('#ajax', () => {
                     },
                     method: 'GET',
                     status: 200,
-                    url: 'http://localhost:3001/app/api?test1=Test+1&test2=Test+2',
+                    url: new URL('/app/api?test1=Test+1&test2=Test+2', baseURL).href,
                 },
             });
         });
 
-        test('performs an AJAX request with a relative URL matching the hostname and data', async ({ page }) => {
+        test('performs an AJAX request with a relative URL matching the hostname and data', async ({ baseURL, page }) => {
             expect(await page.evaluate(async () => {
                 window.history.replaceState(null, '', '/app/');
 
@@ -111,12 +112,12 @@ test.describe('#ajax', () => {
                     },
                     method: 'GET',
                     status: 200,
-                    url: 'http://localhost:3001/app/localhost?test1=Test+1&test2=Test+2',
+                    url: new URL('/app/localhost?test1=Test+1&test2=Test+2', baseURL).href,
                 },
             });
         });
 
-        test('performs an AJAX request with a relative URL and data using the document base URL', async ({ page }) => {
+        test('performs an AJAX request with a relative URL and data using the document base URL', async ({ baseURL, page }) => {
             expect(await page.evaluate(async () => {
                 document.head.innerHTML = '<base href="/app/">';
 
@@ -143,14 +144,14 @@ test.describe('#ajax', () => {
                     },
                     method: 'GET',
                     status: 200,
-                    url: 'http://localhost:3001/app/api?test1=Test+1&test2=Test+2',
+                    url: new URL('/app/api?test1=Test+1&test2=Test+2', baseURL).href,
                 },
             });
         });
     });
 
     test.describe('request options', () => {
-        test('performs an AJAX request with method', async ({ page }) => {
+        test('performs an AJAX request with method', async ({ baseURL, page }) => {
             expect(await page.evaluate(async () => {
                 const response = await $.ajax({
                     method: 'POST',
@@ -171,7 +172,7 @@ test.describe('#ajax', () => {
                     },
                     method: 'POST',
                     status: 200,
-                    url: 'http://localhost:3001/',
+                    url: new URL('/', baseURL).href,
                 },
             });
         });
@@ -185,7 +186,7 @@ test.describe('#ajax', () => {
             })).toBe('GET');
         });
 
-        test('performs an AJAX request with content type', async ({ page }) => {
+        test('performs an AJAX request with content type', async ({ baseURL, page }) => {
             expect(await page.evaluate(async () => {
                 const response = await $.ajax({
                     contentType: 'text/plain',
@@ -206,12 +207,12 @@ test.describe('#ajax', () => {
                     },
                     method: 'GET',
                     status: 200,
-                    url: 'http://localhost:3001/',
+                    url: new URL('/', baseURL).href,
                 },
             });
         });
 
-        test('performs an AJAX request with response type', async ({ page }) => {
+        test('performs an AJAX request with response type', async ({ baseURL, page }) => {
             expect(await page.evaluate(async () => {
                 const response = await $.ajax({
                     responseType: 'json',
@@ -233,12 +234,12 @@ test.describe('#ajax', () => {
                     method: 'GET',
                     responseType: 'json',
                     status: 200,
-                    url: 'http://localhost:3001/',
+                    url: new URL('/', baseURL).href,
                 },
             });
         });
 
-        test('performs an AJAX request with MIME type', async ({ page }) => {
+        test('performs an AJAX request with MIME type', async ({ baseURL, page }) => {
             expect(await page.evaluate(async () => {
                 const response = await $.ajax({
                     mimeType: 'text/plain',
@@ -260,12 +261,12 @@ test.describe('#ajax', () => {
                     method: 'GET',
                     mimeType: 'text/plain',
                     status: 200,
-                    url: 'http://localhost:3001/',
+                    url: new URL('/', baseURL).href,
                 },
             });
         });
 
-        test('performs an AJAX request with username', async ({ page }) => {
+        test('performs an AJAX request with username', async ({ baseURL, page }) => {
             expect(await page.evaluate(async () => {
                 const response = await $.ajax({
                     username: 'test',
@@ -287,12 +288,12 @@ test.describe('#ajax', () => {
                     method: 'GET',
                     username: 'test',
                     status: 200,
-                    url: 'http://localhost:3001/',
+                    url: new URL('/', baseURL).href,
                 },
             });
         });
 
-        test('performs an AJAX request with password', async ({ page }) => {
+        test('performs an AJAX request with password', async ({ baseURL, page }) => {
             expect(await page.evaluate(async () => {
                 const response = await $.ajax({
                     password: 'test',
@@ -314,12 +315,12 @@ test.describe('#ajax', () => {
                     method: 'GET',
                     password: 'test',
                     status: 200,
-                    url: 'http://localhost:3001/',
+                    url: new URL('/', baseURL).href,
                 },
             });
         });
 
-        test('performs an AJAX request with timeout', async ({ page }) => {
+        test('performs an AJAX request with timeout', async ({ baseURL, page }) => {
             expect(await page.evaluate(async () => {
                 const response = await $.ajax({
                     timeout: 1000,
@@ -341,12 +342,12 @@ test.describe('#ajax', () => {
                     method: 'GET',
                     status: 200,
                     timeout: 1000,
-                    url: 'http://localhost:3001/',
+                    url: new URL('/', baseURL).href,
                 },
             });
         });
 
-        test('performs an AJAX request (local)', async ({ page }) => {
+        test('performs an AJAX request (local)', async ({ baseURL, page }) => {
             expect(await page.evaluate(async () => {
                 const response = await $.ajax({
                     isLocal: true,
@@ -366,14 +367,14 @@ test.describe('#ajax', () => {
                     },
                     method: 'GET',
                     status: 200,
-                    url: 'http://localhost:3001/',
+                    url: new URL('/', baseURL).href,
                 },
             });
         });
     });
 
     test.describe('headers', () => {
-        test('performs an AJAX request with custom headers', async ({ page }) => {
+        test('performs an AJAX request with custom headers', async ({ baseURL, page }) => {
             expect(await page.evaluate(async () => {
                 const response = await $.ajax({
                     headers: {
@@ -397,12 +398,12 @@ test.describe('#ajax', () => {
                     },
                     method: 'GET',
                     status: 200,
-                    url: 'http://localhost:3001/',
+                    url: new URL('/', baseURL).href,
                 },
             });
         });
 
-        test('performs an AJAX request with a lowercase content-type header', async ({ page }) => {
+        test('performs an AJAX request with a lowercase content-type header', async ({ baseURL, page }) => {
             expect(await page.evaluate(async () => {
                 const response = await $.ajax({
                     headers: {
@@ -425,12 +426,12 @@ test.describe('#ajax', () => {
                     },
                     method: 'GET',
                     status: 200,
-                    url: 'http://localhost:3001/',
+                    url: new URL('/', baseURL).href,
                 },
             });
         });
 
-        test('performs an AJAX request with a mixed-case content-type header', async ({ page }) => {
+        test('performs an AJAX request with a mixed-case content-type header', async ({ baseURL, page }) => {
             expect(await page.evaluate(async () => {
                 const response = await $.ajax({
                     headers: {
@@ -453,12 +454,12 @@ test.describe('#ajax', () => {
                     },
                     method: 'GET',
                     status: 200,
-                    url: 'http://localhost:3001/',
+                    url: new URL('/', baseURL).href,
                 },
             });
         });
 
-        test('performs an AJAX request with a lowercase x-requested-with header', async ({ page }) => {
+        test('performs an AJAX request with a lowercase x-requested-with header', async ({ baseURL, page }) => {
             expect(await page.evaluate(async () => {
                 const response = await $.ajax({
                     headers: {
@@ -481,12 +482,12 @@ test.describe('#ajax', () => {
                     },
                     method: 'GET',
                     status: 200,
-                    url: 'http://localhost:3001/',
+                    url: new URL('/', baseURL).href,
                 },
             });
         });
 
-        test('performs an AJAX request with a mixed-case x-requested-with header', async ({ page }) => {
+        test('performs an AJAX request with a mixed-case x-requested-with header', async ({ baseURL, page }) => {
             expect(await page.evaluate(async () => {
                 const response = await $.ajax({
                     headers: {
@@ -509,12 +510,12 @@ test.describe('#ajax', () => {
                     },
                     method: 'GET',
                     status: 200,
-                    url: 'http://localhost:3001/',
+                    url: new URL('/', baseURL).href,
                 },
             });
         });
 
-        test('performs an AJAX request with a default content-type header', async ({ page }) => {
+        test('performs an AJAX request with a default content-type header', async ({ baseURL, page }) => {
             expect(await page.evaluate(async () => {
                 $.setAjaxDefaults({
                     headers: {
@@ -538,12 +539,12 @@ test.describe('#ajax', () => {
                     },
                     method: 'GET',
                     status: 200,
-                    url: 'http://localhost:3001/',
+                    url: new URL('/', baseURL).href,
                 },
             });
         });
 
-        test('performs an AJAX request with a default x-requested-with header', async ({ page }) => {
+        test('performs an AJAX request with a default x-requested-with header', async ({ baseURL, page }) => {
             expect(await page.evaluate(async () => {
                 $.setAjaxDefaults({
                     headers: {
@@ -567,12 +568,12 @@ test.describe('#ajax', () => {
                     },
                     method: 'GET',
                     status: 200,
-                    url: 'http://localhost:3001/',
+                    url: new URL('/', baseURL).href,
                 },
             });
         });
 
-        test('performs an AJAX request overriding a default content-type header with different casing', async ({ page }) => {
+        test('performs an AJAX request overriding a default content-type header with different casing', async ({ baseURL, page }) => {
             expect(await page.evaluate(async () => {
                 $.setAjaxDefaults({
                     headers: {
@@ -600,12 +601,12 @@ test.describe('#ajax', () => {
                     },
                     method: 'GET',
                     status: 200,
-                    url: 'http://localhost:3001/',
+                    url: new URL('/', baseURL).href,
                 },
             });
         });
 
-        test('performs an AJAX request overriding a default x-requested-with header with different casing', async ({ page }) => {
+        test('performs an AJAX request overriding a default x-requested-with header with different casing', async ({ baseURL, page }) => {
             expect(await page.evaluate(async () => {
                 $.setAjaxDefaults({
                     headers: {
@@ -633,12 +634,12 @@ test.describe('#ajax', () => {
                     },
                     method: 'GET',
                     status: 200,
-                    url: 'http://localhost:3001/',
+                    url: new URL('/', baseURL).href,
                 },
             });
         });
 
-        test('performs an AJAX request overriding a custom default header with different casing', async ({ page }) => {
+        test('performs an AJAX request overriding a custom default header with different casing', async ({ baseURL, page }) => {
             expect(await page.evaluate(async () => {
                 $.setAjaxDefaults({
                     headers: {
@@ -667,12 +668,12 @@ test.describe('#ajax', () => {
                     },
                     method: 'GET',
                     status: 200,
-                    url: 'http://localhost:3001/',
+                    url: new URL('/', baseURL).href,
                 },
             });
         });
 
-        test('performs an AJAX request with headers from defaults and request options', async ({ page }) => {
+        test('performs an AJAX request with headers from defaults and request options', async ({ baseURL, page }) => {
             expect(await page.evaluate(async () => {
                 $.setAjaxDefaults({
                     headers: {
@@ -702,12 +703,12 @@ test.describe('#ajax', () => {
                     },
                     method: 'GET',
                     status: 200,
-                    url: 'http://localhost:3001/',
+                    url: new URL('/', baseURL).href,
                 },
             });
         });
 
-        test('performs an AJAX request using the last spelling and value of a repeated header', async ({ page }) => {
+        test('performs an AJAX request using the last spelling and value of a repeated header', async ({ baseURL, page }) => {
             expect(await page.evaluate(async () => {
                 const response = await $.ajax({
                     headers: {
@@ -732,7 +733,7 @@ test.describe('#ajax', () => {
                     },
                     method: 'GET',
                     status: 200,
-                    url: 'http://localhost:3001/',
+                    url: new URL('/', baseURL).href,
                 },
             });
         });
@@ -768,7 +769,7 @@ test.describe('#ajax', () => {
             expect(match).toBeTruthy();
         });
 
-        test('performs an AJAX request without cache with a relative URL matching the hostname', async ({ page }) => {
+        test('performs an AJAX request without cache with a relative URL matching the hostname', async ({ baseURL, page }) => {
             const response = await page.evaluate(async () => {
                 window.history.replaceState(null, '', '/app/');
 
@@ -780,12 +781,12 @@ test.describe('#ajax', () => {
                 return response;
             });
 
-            const match = response.xhr.url.match(/^http:\/\/localhost:3001\/app\/localhost\?_=(\d+)$/);
+            const match = response.xhr.url.match(getUrlPattern(baseURL, /\/app\/localhost\?_=(\d+)$/));
 
             expect(match).toBeTruthy();
         });
 
-        test('performs an AJAX request without cache using the document base URL', async ({ page }) => {
+        test('performs an AJAX request without cache using the document base URL', async ({ baseURL, page }) => {
             const response = await page.evaluate(async () => {
                 document.head.innerHTML = '<base href="/app/">';
 
@@ -797,14 +798,14 @@ test.describe('#ajax', () => {
                 return response;
             });
 
-            const match = response.xhr.url.match(/^http:\/\/localhost:3001\/app\/api\?test=1&_=(\d+)$/);
+            const match = response.xhr.url.match(getUrlPattern(baseURL, /\/app\/api\?test=1&_=(\d+)$/));
 
             expect(match).toBeTruthy();
         });
     });
 
     test.describe('callbacks', () => {
-        test('works with beforeSend callback', async ({ page }) => {
+        test('works with beforeSend callback', async ({ baseURL, page }) => {
             expect(await page.evaluate(async () => {
                 let result;
                 await $.ajax({
@@ -822,11 +823,11 @@ test.describe('#ajax', () => {
                     'X-Requested-With': 'XMLHttpRequest',
                 },
                 method: 'GET',
-                url: 'http://localhost:3001/',
+                url: new URL('/', baseURL).href,
             });
         });
 
-        test('works with afterSend callback', async ({ page }) => {
+        test('works with afterSend callback', async ({ baseURL, page }) => {
             expect(await page.evaluate(async () => {
                 let result;
                 await $.ajax({
@@ -845,11 +846,11 @@ test.describe('#ajax', () => {
                     'X-Requested-With': 'XMLHttpRequest',
                 },
                 method: 'GET',
-                url: 'http://localhost:3001/',
+                url: new URL('/', baseURL).href,
             });
         });
 
-        test('works with onProgress callback', async ({ page }) => {
+        test('works with onProgress callback', async ({ baseURL, page }) => {
             expect(await page.evaluate(async () => {
                 let result;
                 await $.ajax({
@@ -877,12 +878,12 @@ test.describe('#ajax', () => {
                         'X-Requested-With': 'XMLHttpRequest',
                     },
                     method: 'GET',
-                    url: 'http://localhost:3001/',
+                    url: new URL('/', baseURL).href,
                 },
             });
         });
 
-        test('works with onUploadProgress callback', async ({ page }) => {
+        test('works with onUploadProgress callback', async ({ baseURL, page }) => {
             expect(await page.evaluate(async () => {
                 let result;
                 await $.ajax({
@@ -910,14 +911,14 @@ test.describe('#ajax', () => {
                         'X-Requested-With': 'XMLHttpRequest',
                     },
                     method: 'GET',
-                    url: 'http://localhost:3001/',
+                    url: new URL('/', baseURL).href,
                 },
             });
         });
     });
 
     test.describe('cancellation', () => {
-        test('can be cancelled', async ({ page }) => {
+        test('can be cancelled', async ({ baseURL, page }) => {
             expect(await page.evaluate(async () => {
                 try {
                     const ajax = $.ajax();
@@ -939,12 +940,12 @@ test.describe('#ajax', () => {
                         'X-Requested-With': 'XMLHttpRequest',
                     },
                     method: 'GET',
-                    url: 'http://localhost:3001/',
+                    url: new URL('/', baseURL).href,
                 },
             });
         });
 
-        test('can be cancelled with a custom reason', async ({ page }) => {
+        test('can be cancelled with a custom reason', async ({ baseURL, page }) => {
             expect(await page.evaluate(async () => {
                 try {
                     const ajax = $.ajax();
@@ -966,7 +967,7 @@ test.describe('#ajax', () => {
                         'X-Requested-With': 'XMLHttpRequest',
                     },
                     method: 'GET',
-                    url: 'http://localhost:3001/',
+                    url: new URL('/', baseURL).href,
                 },
             });
         });
@@ -986,7 +987,7 @@ test.describe('#ajax', () => {
             })).toBe(false);
         });
 
-        test('can be aborted from afterSend callback', async ({ page }) => {
+        test('can be aborted from afterSend callback', async ({ baseURL, page }) => {
             expect(await page.evaluate(async () => {
                 try {
                     await $.ajax({
@@ -1010,7 +1011,7 @@ test.describe('#ajax', () => {
                         'X-Requested-With': 'XMLHttpRequest',
                     },
                     method: 'GET',
-                    url: 'http://localhost:3001/',
+                    url: new URL('/', baseURL).href,
                 },
             });
         });
@@ -1034,7 +1035,7 @@ test.describe('#ajax', () => {
     });
 
     test.describe('failures', () => {
-        test('throws on XHR error', async ({ page }) => {
+        test('throws on XHR error', async ({ baseURL, page }) => {
             expect(await page.evaluate(async () => {
                 try {
                     const ajax = $.ajax();
@@ -1059,12 +1060,12 @@ test.describe('#ajax', () => {
                         'X-Requested-With': 'XMLHttpRequest',
                     },
                     method: 'GET',
-                    url: 'http://localhost:3001/',
+                    url: new URL('/', baseURL).href,
                 },
             });
         });
 
-        test('throws on XHR error (local)', async ({ page }) => {
+        test('throws on XHR error (local)', async ({ baseURL, page }) => {
             expect(await page.evaluate(async () => {
                 try {
                     const ajax = $.ajax({
@@ -1090,12 +1091,12 @@ test.describe('#ajax', () => {
                         'Content-Type': 'application/x-www-form-urlencoded',
                     },
                     method: 'GET',
-                    url: 'http://localhost:3001/',
+                    url: new URL('/', baseURL).href,
                 },
             });
         });
 
-        test('throws on timeout', async ({ page }) => {
+        test('throws on timeout', async ({ baseURL, page }) => {
             expect(await page.evaluate(async () => {
                 try {
                     const ajax = $.ajax();
@@ -1119,12 +1120,12 @@ test.describe('#ajax', () => {
                         'X-Requested-With': 'XMLHttpRequest',
                     },
                     method: 'GET',
-                    url: 'http://localhost:3001/',
+                    url: new URL('/', baseURL).href,
                 },
             });
         });
 
-        test('throws on status error', async ({ page }) => {
+        test('throws on status error', async ({ baseURL, page }) => {
             expect(await page.evaluate(async () => {
                 try {
                     const ajax = $.ajax();
@@ -1149,7 +1150,7 @@ test.describe('#ajax', () => {
                     },
                     method: 'GET',
                     status: 400,
-                    url: 'http://localhost:3001/',
+                    url: new URL('/', baseURL).href,
                 },
             });
         });

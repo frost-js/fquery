@@ -1,5 +1,6 @@
 import { expect, test } from '#test';
 import { getScriptIntegrity } from '../../../support/assets.js';
+import { getUrlPattern } from '../../../support/urls.js';
 
 test.describe('#loadScript', () => {
     test.describe('attributes', () => {
@@ -39,15 +40,15 @@ test.describe('#loadScript', () => {
             [
                 'without a query string',
                 'assets/test.js',
-                /^http:\/\/localhost:3001\/assets\/test\.js\?_=\d+$/,
+                /\/assets\/test\.js\?_=\d+$/,
             ],
             [
                 'with an existing query string',
                 'assets/test.js?test=1',
-                /^http:\/\/localhost:3001\/assets\/test\.js\?test=1&_=\d+$/,
+                /\/assets\/test\.js\?test=1&_=\d+$/,
             ],
         ]) {
-            test(`loads a script without cache ${name}`, async ({ page }) => {
+            test(`loads a script without cache ${name}`, async ({ baseURL, page }) => {
                 await page.evaluate((url) => {
                     $.loadScript(url, null, { cache: false });
                 }, url);
@@ -56,13 +57,13 @@ test.describe('#loadScript', () => {
                 const src = await script.getAttribute('src');
 
                 await expect(script).toHaveCount(1);
-                expect(src).toMatch(expected);
+                expect(src).toMatch(getUrlPattern(baseURL, expected));
             });
         }
     });
 
     test.describe('contexts', () => {
-        test('loads a script without cache using the document base URL', async ({ page }) => {
+        test('loads a script without cache using the document base URL', async ({ baseURL, page }) => {
             await page.evaluate(() => {
                 document.head.innerHTML = '<base href="/assets/">';
                 $.loadScript('test.js?test=1', null, { cache: false });
@@ -72,15 +73,15 @@ test.describe('#loadScript', () => {
             const src = await script.getAttribute('src');
 
             await expect(script).toHaveCount(1);
-            expect(src).toMatch(/^http:\/\/localhost:3001\/assets\/test\.js\?test=1&_=\d+$/);
+            expect(src).toMatch(getUrlPattern(baseURL, /\/assets\/test\.js\?test=1&_=\d+$/));
         });
 
-        test('loads a script without cache in a context with a different base URL', async ({ page }) => {
+        test('loads a script without cache in a context with a different base URL', async ({ baseURL, page }) => {
             await page.evaluate(() => {
                 const iframe = document.createElement('iframe');
                 document.body.appendChild(iframe);
                 const context = iframe.contentDocument;
-                context.head.innerHTML = '<base href="http://localhost:3001/assets/">';
+                context.head.innerHTML = `<base href="${location.origin}/assets/">`;
                 $.loadScript('test.js?test=1', null, { cache: false, context });
             });
 
@@ -88,7 +89,7 @@ test.describe('#loadScript', () => {
             const src = await script.getAttribute('src');
 
             await expect(script).toHaveCount(1);
-            expect(src).toMatch(/^http:\/\/localhost:3001\/assets\/test\.js\?test=1&_=\d+$/);
+            expect(src).toMatch(getUrlPattern(baseURL, /\/assets\/test\.js\?test=1&_=\d+$/));
         });
     });
 

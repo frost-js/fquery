@@ -26,12 +26,12 @@ for (const [method, httpMethod] of [
             }, method)).toBe('/test');
         });
 
-        test('forwards the data', async ({ page }) => {
+        test('forwards the data', async ({ baseURL, page }) => {
             expect(await page.evaluate(async (method) => {
                 const data = 'test=Test';
                 const response = await $[method]('/test', method === 'delete' ? { data } : data);
                 return method === 'get' ? response.xhr.data.url : response.xhr.data.body;
-            }, method)).toBe(method === 'get' ? 'http://localhost:3001/test?test=Test' : 'test=Test');
+            }, method)).toBe(method === 'get' ? new URL('/test?test=Test', baseURL).href : 'test=Test');
         });
 
         test('forwards options that override a default header', async ({ page }) => {

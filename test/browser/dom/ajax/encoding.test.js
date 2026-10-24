@@ -79,20 +79,20 @@ test.describe('#ajax encoding', () => {
                 }, data)).toBe(body);
             });
 
-            test(`encodes query data (${name})`, async ({ page }) => {
+            test(`encodes query data (${name})`, async ({ baseURL, page }) => {
                 expect(await page.evaluate(async (data) => {
                     const response = await $.ajax({
                         method: 'GET',
                         data,
                     });
                     return response.xhr.data.url;
-                }, data)).toBe(`http://localhost:3001/?${query}`);
+                }, data)).toBe(new URL(`/?${query}`, baseURL).href);
             });
         }
 
         for (const method of ['GET', 'HEAD']) {
             for (const contentType of ['application/x-www-form-urlencoded', 'application/json']) {
-                test(`appends ${method} data to an existing query (${contentType})`, async ({ page }) => {
+                test(`appends ${method} data to an existing query (${contentType})`, async ({ baseURL, page }) => {
                     expect(await page.evaluate(async ([method, contentType]) => {
                         const response = await $.ajax({
                             url: '/?test1=Test+1',
@@ -103,7 +103,7 @@ test.describe('#ajax encoding', () => {
                             contentType,
                         });
                         return response.xhr.data.url;
-                    }, [method, contentType])).toBe('http://localhost:3001/?test1=Test+1&test2=Test+2');
+                    }, [method, contentType])).toBe(new URL('/?test1=Test+1&test2=Test+2', baseURL).href);
                 });
             }
 
@@ -120,7 +120,7 @@ test.describe('#ajax encoding', () => {
             });
         }
 
-        test('encodes parameter names and values', async ({ page }) => {
+        test('encodes parameter names and values', async ({ baseURL, page }) => {
             expect(await page.evaluate(async () => {
                 const response = await $.ajax({
                     data: {
@@ -128,7 +128,7 @@ test.describe('#ajax encoding', () => {
                     },
                 });
                 return response.xhr.data.url;
-            })).toBe('http://localhost:3001/?test%26key=Test%26value%3D1');
+            })).toBe(new URL('/?test%26key=Test%26value%3D1', baseURL).href);
         });
     });
 

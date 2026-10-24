@@ -1,4 +1,5 @@
 import { expect, test } from '#test';
+import { getUrlPattern } from '../../../support/urls.js';
 
 test.describe('#loadStyles', () => {
     test.beforeEach(async ({ page }) => {
@@ -62,17 +63,17 @@ test.describe('#loadStyles', () => {
             [
                 'without a query string',
                 ['assets/test.css', 'assets/test2.css'],
-                /^http:\/\/localhost:3001\/assets\/test\.css\?_=\d+$/,
-                /^http:\/\/localhost:3001\/assets\/test2\.css\?_=\d+$/,
+                /\/assets\/test\.css\?_=\d+$/,
+                /\/assets\/test2\.css\?_=\d+$/,
             ],
             [
                 'with an existing query string',
                 ['assets/test.css?test=1', 'assets/test2.css?test=2'],
-                /^http:\/\/localhost:3001\/assets\/test\.css\?test=1&_=\d+$/,
-                /^http:\/\/localhost:3001\/assets\/test2\.css\?test=2&_=\d+$/,
+                /\/assets\/test\.css\?test=1&_=\d+$/,
+                /\/assets\/test2\.css\?test=2&_=\d+$/,
             ],
         ]) {
-            test(`loads stylesheets without cache ${name}`, async ({ page }) => {
+            test(`loads stylesheets without cache ${name}`, async ({ baseURL, page }) => {
                 await page.evaluate((urls) => {
                     $.loadStyles(urls, { cache: false });
                 }, urls);
@@ -82,8 +83,8 @@ test.describe('#loadStyles', () => {
                 const secondHref = await links.nth(1).getAttribute('href');
 
                 await expect(links).toHaveCount(2);
-                expect(firstHref).toMatch(expectedFirst);
-                expect(secondHref).toMatch(expectedSecond);
+                expect(firstHref).toMatch(getUrlPattern(baseURL, expectedFirst));
+                expect(secondHref).toMatch(getUrlPattern(baseURL, expectedSecond));
             });
         }
     });
