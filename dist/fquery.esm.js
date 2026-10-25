@@ -1,7 +1,7 @@
 import * as _ from "@fr0st/core";
 import { callDomMethod, camelCase, clamp, clampPercent, dist, escapeRegExp, evaluate, extend, getDomProperty, isArray, isDocument, isElement, isFragment, isFunction, isNode, isNumeric, isObject, isPlainObject, isShadow, isString, isUndefined, isWindow, kebabCase, merge, unique, wrap } from "@fr0st/core";
 
-//#region src/ajax/helpers.js
+// src/ajax/helpers.js
 /** @typedef {{name: string, value: *}} FormEntry */
 /** @typedef {FormEntry[]|Record<string, *>} FormInput */
 /** @typedef {[string, *]} ParamEntry */
@@ -93,8 +93,7 @@ function parseValues(data) {
 	return data;
 }
 
-//#endregion
-//#region src/config.js
+// src/config.js
 /** @import { AjaxOptions } from './ajax/ajax-request.js'; */
 /** @import { AnimationOptions } from './animation/animation.js'; */
 var ajaxDefaults = {
@@ -200,8 +199,7 @@ function useTimeout(enable = true) {
 	config.useTimeout = enable;
 }
 
-//#endregion
-//#region src/ajax/ajax-request.js
+// src/ajax/ajax-request.js
 /**
 * @typedef {boolean|string|Array<*>|Record<string, *>|FormData|null} AjaxData
 */
@@ -376,8 +374,7 @@ var AjaxRequest = class {
 };
 Object.setPrototypeOf(AjaxRequest.prototype, Promise.prototype);
 
-//#endregion
-//#region src/ajax/ajax.js
+// src/ajax/ajax.js
 /** @import { AjaxData } from './ajax-request.js'; */
 /** @import { AjaxOptions } from './ajax-request.js'; */
 /**
@@ -462,8 +459,7 @@ function put(url, data, options) {
 	});
 }
 
-//#endregion
-//#region src/query/query-set-core.js
+// src/query/query-set-core.js
 /**
 * Represents an ordered, chainable collection of DOM nodes.
 */
@@ -529,8 +525,7 @@ var QuerySet = class QuerySet {
 	}
 };
 
-//#endregion
-//#region src/helpers.js
+// src/helpers.js
 /**
 * @typedef {string|Element|Array<string|Element>|NodeList|HTMLCollection|QuerySet} ElementInput
 */
@@ -707,8 +702,7 @@ function resolveNodes(nodes, stringCallback, nodeFilter) {
 	return [];
 }
 
-//#endregion
-//#region src/parser/parser.js
+// src/parser/parser.js
 /**
 * Creates a Document object from a string.
 * @param {string} input The input string.
@@ -729,8 +723,7 @@ function parseHtml(html) {
 	return merge([], childNodes);
 }
 
-//#endregion
-//#region src/traversal/find.js
+// src/traversal/find.js
 /** @import QuerySet from '../query/query-set.js'; */
 /**
 * @typedef {Element|Document|DocumentFragment|ShadowRoot} QueryContext
@@ -902,8 +895,7 @@ function findOneByTag$1(tagName, context = getContext()) {
 	return null;
 }
 
-//#endregion
-//#region src/filters.js
+// src/filters.js
 /** @import { NodeFilterCallback } from './helpers.js'; */
 /** @import { NodeInput } from './helpers.js'; */
 /** @import { QueryContextInput } from './traversal/find.js'; */
@@ -998,8 +990,7 @@ function parseNodesFilter({ node = false, document = false, window = false, frag
 	return (value) => (node ? isNode(value) : isElement(value)) || document && isDocument(value) || window && isWindow(value) || fragment && isFragment(value) || shadow && isShadow(value);
 }
 
-//#endregion
-//#region src/vars.js
+// src/vars.js
 var allowedTags = {
 	"*": [
 		"class",
@@ -1075,8 +1066,7 @@ var events = /* @__PURE__ */ new WeakMap();
 var queues = /* @__PURE__ */ new WeakMap();
 var styles = /* @__PURE__ */ new WeakMap();
 
-//#endregion
-//#region src/animation/animation-set.js
+// src/animation/animation-set.js
 /** @import Animation from './animation.js'; */
 /** @import { StopAnimationOptions } from './animation.js'; */
 /**
@@ -1128,8 +1118,7 @@ var AnimationSet = class {
 };
 Object.setPrototypeOf(AnimationSet.prototype, Promise.prototype);
 
-//#endregion
-//#region src/animation/helpers.js
+// src/animation/helpers.js
 var animating = false;
 /**
 * Gets the current time.
@@ -1164,8 +1153,7 @@ function update() {
 	else requestAnimationFrame(update);
 }
 
-//#endregion
-//#region src/animation/animation.js
+// src/animation/animation.js
 /**
 * @typedef {'linear'|'ease-in'|'ease-out'|'ease-in-out'} AnimationType
 */
@@ -1352,8 +1340,7 @@ var Animation = class Animation {
 };
 Object.setPrototypeOf(Animation.prototype, Promise.prototype);
 
-//#endregion
-//#region src/animation/animate.js
+// src/animation/animate.js
 /** @import { AnimationCallback } from './animation.js'; */
 /** @import { AnimationOptions } from './animation.js'; */
 /** @import { ElementInput } from '../helpers.js'; */
@@ -1384,8 +1371,7 @@ function stop$1(selector, { finish = true } = {}) {
 	}
 }
 
-//#endregion
-//#region src/attributes/style-locks.js
+// src/attributes/style-locks.js
 /** @import { ElementInput } from '../helpers.js'; */
 var styleLocks = /* @__PURE__ */ new WeakMap();
 /**
@@ -1473,8 +1459,7 @@ function validateStyleLock(property, value) {
 	return style;
 }
 
-//#endregion
-//#region src/attributes/styles.js
+// src/attributes/styles.js
 /** @import { ElementInput } from '../helpers.js'; */
 /** @typedef {Record<string, string|number>} StyleValues */
 var displayLocks = /* @__PURE__ */ new WeakMap();
@@ -1616,8 +1601,7 @@ function toggleClass$1(selector, ...classes) {
 	for (const node of nodes) for (const className of classes) getDomProperty(node, "classList").toggle(className);
 }
 
-//#endregion
-//#region src/animation/animations.js
+// src/animation/animations.js
 /** @import { AnimationOptions } from './animation.js'; */
 /** @import { ElementInput } from '../helpers.js'; */
 /**
@@ -1870,8 +1854,7 @@ function setAnimationStyle(style, property, value) {
 	style.setProperty(property, value, style.getPropertyPriority(property));
 }
 
-//#endregion
-//#region src/events/event-wrappers.js
+// src/events/event-wrappers.js
 /** @import { EventCallback } from './event-handlers.js'; */
 /**
 * Returns the closest matching delegate before the container boundary.
@@ -1955,8 +1938,7 @@ function selfDestructCallbackFactory(callback, cleanup) {
 	};
 }
 
-//#endregion
-//#region src/events/event-handlers.js
+// src/events/event-handlers.js
 /** @import QuerySet from '../query/query-set.js'; */
 /**
 * @typedef {Element|Document|ShadowRoot|Window} EventTargetNode
@@ -2195,8 +2177,7 @@ function triggerOne$1(selector, event, { data = null, detail = null, bubbles = t
 	return callDomMethod(node, "dispatchEvent", eventData);
 }
 
-//#endregion
-//#region src/manipulation/create.js
+// src/manipulation/create.js
 /** @import { ElementInput } from '../helpers.js'; */
 /**
 * @typedef {object} CreateOptions
@@ -2282,8 +2263,7 @@ function createText(text) {
 	return callDomMethod(getContext(), "createTextNode", text);
 }
 
-//#endregion
-//#region src/manipulation/manipulation.js
+// src/manipulation/manipulation.js
 /** @import { NodeInput } from '../helpers.js'; */
 /**
 * @typedef {object} CloneOptions
@@ -2463,8 +2443,7 @@ function replaceWith$1(selector, otherSelector) {
 	remove$1(nodes);
 }
 
-//#endregion
-//#region src/attributes/attributes.js
+// src/attributes/attributes.js
 /** @import { ElementInput } from '../helpers.js'; */
 /**
 * @typedef {Record<string, *>} AttributeValues
@@ -2640,8 +2619,7 @@ function setValue$1(selector, value) {
 	for (const node of nodes) node.value = value;
 }
 
-//#endregion
-//#region src/attributes/data.js
+// src/attributes/data.js
 /** @import { QueryInput } from '../helpers.js'; */
 /**
 * Clones custom data from each node to each other node.
@@ -2721,8 +2699,7 @@ function setData$1(selector, key, value) {
 	}
 }
 
-//#endregion
-//#region src/attributes/position.js
+// src/attributes/position.js
 /** @import { ElementInput } from '../helpers.js'; */
 /**
 * @typedef {object} Coordinates
@@ -2936,8 +2913,7 @@ function rect$1(selector, { offset = false } = {}) {
 	return result;
 }
 
-//#endregion
-//#region src/attributes/scroll.js
+// src/attributes/scroll.js
 /** @import { QueryInput } from '../helpers.js'; */
 /**
 * Gets the scroll X position of the first node.
@@ -3039,8 +3015,7 @@ function setScrollY$1(selector, y) {
 	} else node.scrollTop = y;
 }
 
-//#endregion
-//#region src/attributes/size.js
+// src/attributes/size.js
 /** @import { QueryInput } from '../helpers.js'; */
 /**
 * @typedef {object} SizeOptions
@@ -3104,8 +3079,7 @@ function width$1(selector, { boxSize = 1, outer = false } = {}) {
 	return result;
 }
 
-//#endregion
-//#region src/cookie/cookie.js
+// src/cookie/cookie.js
 /**
 * Gets a cookie value.
 * @param {string} name The cookie name.
@@ -3148,8 +3122,7 @@ function setCookie(name, value, { expires = null, path = null, secure = false } 
 	getContext().cookie = cookie;
 }
 
-//#endregion
-//#region src/events/event-factory.js
+// src/events/event-factory.js
 /** @import { EventCallback } from './event-handlers.js'; */
 /**
 * Returns a wrapped mouse drag event (optionally debounced).
@@ -3191,8 +3164,7 @@ function mouseDragFactory(down, move, up, { debounce: debounce$1 = true, passive
 	};
 }
 
-//#endregion
-//#region src/events/events.js
+// src/events/events.js
 /** @import { ElementInput } from '../helpers.js'; */
 /** @import { EventCallback } from './event-handlers.js'; */
 /**
@@ -3231,8 +3203,7 @@ function ready(callback) {
 	else getWindow().addEventListener("DOMContentLoaded", callback, { once: true });
 }
 
-//#endregion
-//#region src/globals.js
+// src/globals.js
 var _$;
 var fQuery;
 /**
@@ -3258,8 +3229,7 @@ function registerGlobals(window, document, query) {
 	return fQuery;
 }
 
-//#endregion
-//#region src/manipulation/move.js
+// src/manipulation/move.js
 /** @import { NodeInput } from '../helpers.js'; */
 /**
 * Inserts each other node after each node.
@@ -3398,8 +3368,7 @@ function prependTo$1(selector, otherSelector) {
 	prepend$1(otherSelector, selector);
 }
 
-//#endregion
-//#region src/manipulation/wrap.js
+// src/manipulation/wrap.js
 /** @import { NodeFilterInput } from '../filters.js'; */
 /** @import { NodeInput } from '../helpers.js'; */
 /**
@@ -3511,8 +3480,7 @@ function wrapInner$1(selector, otherSelector) {
 	}
 }
 
-//#endregion
-//#region src/query/animation/animate.js
+// src/query/animation/animate.js
 /** @import { AnimationCallback } from '../../animation/animation.js'; */
 /** @import QuerySet from '../query-set.js'; */
 /** @import { QueuedAnimationOptions } from '../../animation/animation.js'; */
@@ -3537,8 +3505,7 @@ function stop({ finish = true } = {}) {
 	return this;
 }
 
-//#endregion
-//#region src/query/animation/animations.js
+// src/query/animation/animations.js
 /** @import QuerySet from '../query-set.js'; */
 /** @import { QueuedAnimationOptions } from '../../animation/animation.js'; */
 /**
@@ -3622,8 +3589,7 @@ function squeezeOut({ queueName = "default", ...options } = {}) {
 	return this.queue((node) => squeezeOut$1(node, options), { queueName });
 }
 
-//#endregion
-//#region src/query/attributes/attributes.js
+// src/query/attributes/attributes.js
 /** @import { AttributeValues } from '../../attributes/attributes.js'; */
 /** @import QuerySet from '../query-set.js'; */
 /**
@@ -3756,8 +3722,7 @@ function setValue(value) {
 	return this;
 }
 
-//#endregion
-//#region src/query/attributes/data.js
+// src/query/attributes/data.js
 /** @import { QueryInput } from '../../helpers.js'; */
 /** @import QuerySet from '../query-set.js'; */
 /**
@@ -3797,8 +3762,7 @@ function setData(key, value) {
 	return this;
 }
 
-//#endregion
-//#region src/query/attributes/position.js
+// src/query/attributes/position.js
 /** @import { Coordinates } from '../../attributes/position.js'; */
 /** @import { ElementInput } from '../../helpers.js'; */
 /** @import { OffsetOptions } from '../../attributes/position.js'; */
@@ -3899,8 +3863,7 @@ function rect({ offset = false } = {}) {
 	return rect$1(this, { offset });
 }
 
-//#endregion
-//#region src/query/attributes/scroll.js
+// src/query/attributes/scroll.js
 /** @import QuerySet from '../query-set.js'; */
 /**
 * Gets the scroll X position of the first node.
@@ -3945,8 +3908,7 @@ function setScrollY(y) {
 	return this;
 }
 
-//#endregion
-//#region src/query/attributes/size.js
+// src/query/attributes/size.js
 /** @import { SizeOptions } from '../../attributes/size.js'; */
 /**
 * Gets the computed height of the first node.
@@ -3971,8 +3933,7 @@ function width({ boxSize = 1, outer = false } = {}) {
 	});
 }
 
-//#endregion
-//#region src/query/attributes/styles.js
+// src/query/attributes/styles.js
 /** @import QuerySet from '../query-set.js'; */
 /** @import { ReleaseStyleLock } from '../../attributes/style-locks.js'; */
 /** @import { StyleValues } from '../../attributes/styles.js'; */
@@ -4076,8 +4037,7 @@ function toggleClass(...classes) {
 	return this;
 }
 
-//#endregion
-//#region src/query/events/event-handlers.js
+// src/query/events/event-handlers.js
 /** @import { EventCallback } from '../../events/event-handlers.js'; */
 /** @import { EventOptions } from '../../events/event-handlers.js'; */
 /** @import { EventTargetInput } from '../../events/event-handlers.js'; */
@@ -4204,8 +4164,7 @@ function triggerOne(event, { data = null, detail = null, bubbles = true, cancela
 	});
 }
 
-//#endregion
-//#region src/query/events/events.js
+// src/query/events/events.js
 /** @import QuerySet from '../query-set.js'; */
 /**
 * Triggers a blur event on the first node.
@@ -4232,8 +4191,7 @@ function focus() {
 	return this;
 }
 
-//#endregion
-//#region src/query/manipulation/create.js
+// src/query/manipulation/create.js
 /**
 * Attaches a shadow DOM tree to the first node.
 * @param {{open?: boolean}} [options] The shadow DOM options.
@@ -4244,8 +4202,7 @@ function attachShadow({ open = true } = {}) {
 	return new QuerySet(shadow ? [shadow] : []);
 }
 
-//#endregion
-//#region src/query/manipulation/manipulation.js
+// src/query/manipulation/manipulation.js
 /** @import { CloneOptions } from '../../manipulation/manipulation.js'; */
 /** @import { NodeInput } from '../../helpers.js'; */
 /**
@@ -4300,8 +4257,7 @@ function replaceWith(otherSelector) {
 	return this;
 }
 
-//#endregion
-//#region src/query/manipulation/move.js
+// src/query/manipulation/move.js
 /** @import { NodeInput } from '../../helpers.js'; */
 /** @import QuerySet from '../query-set.js'; */
 /**
@@ -4377,8 +4333,7 @@ function prependTo(otherSelector) {
 	return this;
 }
 
-//#endregion
-//#region src/query/manipulation/wrap.js
+// src/query/manipulation/wrap.js
 /** @import { NodeFilterInput } from '../../filters.js'; */
 /** @import { NodeInput } from '../../helpers.js'; */
 /** @import QuerySet from '../query-set.js'; */
@@ -4419,8 +4374,7 @@ function wrapInner(otherSelector) {
 	return this;
 }
 
-//#endregion
-//#region src/queue/queue.js
+// src/queue/queue.js
 /** @import { ElementInput } from '../helpers.js'; */
 /**
 * @callback QueueCallback
@@ -4494,8 +4448,7 @@ function queue$1(selector, callback, { queueName = "default" } = {}) {
 	}
 }
 
-//#endregion
-//#region src/query/queue/queue.js
+// src/query/queue/queue.js
 /** @import QuerySet from '../query-set.js'; */
 /** @import { QueueCallback } from '../../queue/queue.js'; */
 /** @import { QueueOptions } from '../../queue/queue.js'; */
@@ -4529,8 +4482,7 @@ function queue(callback, { queueName = "default" } = {}) {
 	return this;
 }
 
-//#endregion
-//#region src/traversal/traversal.js
+// src/traversal/traversal.js
 /** @import { NodeFilterInput } from '../filters.js'; */
 /** @import { NodeInput } from '../helpers.js'; */
 /**
@@ -4784,8 +4736,7 @@ function siblings$1(selector, nodeFilter, { elementsOnly = true } = {}) {
 	return nodes.length > 1 && results.length > 1 ? unique(results) : results;
 }
 
-//#endregion
-//#region src/traversal/filter.js
+// src/traversal/filter.js
 /** @import { ElementInput } from '../helpers.js'; */
 /** @import { NodeFilterInput } from '../filters.js'; */
 /** @import { NodeInput } from '../helpers.js'; */
@@ -5033,8 +4984,7 @@ function withProperty$1(selector, property) {
 	return parseNodes(selector).filter((node) => Object.hasOwn(node, property));
 }
 
-//#endregion
-//#region src/query/traversal/filter.js
+// src/query/traversal/filter.js
 /** @import { NodeFilterInput } from '../../filters.js'; */
 /** @import { NodeInput } from '../../helpers.js'; */
 /**
@@ -5184,8 +5134,7 @@ function withProperty(property) {
 	return new QuerySet(withProperty$1(this, property));
 }
 
-//#endregion
-//#region src/query/traversal/find.js
+// src/query/traversal/find.js
 /**
 * Returns all descendant nodes matching a selector.
 * @param {string} selector The query selector.
@@ -5255,8 +5204,7 @@ function findOneByTag(tagName) {
 	return new QuerySet(node ? [node] : []);
 }
 
-//#endregion
-//#region src/query/traversal/traversal.js
+// src/query/traversal/traversal.js
 /** @import { NodeFilterInput } from '../../filters.js'; */
 /**
 * Returns the first child of each node (optionally matching a filter).
@@ -5384,8 +5332,7 @@ function siblings(nodeFilter, { elementsOnly = true } = {}) {
 	return new QuerySet(siblings$1(this, nodeFilter, { elementsOnly }));
 }
 
-//#endregion
-//#region src/utility/utility.js
+// src/utility/utility.js
 /** @import { ElementInput } from '../helpers.js'; */
 /** @import { NodeFilterInput } from '../filters.js'; */
 /** @import { NodeInput } from '../helpers.js'; */
@@ -5533,8 +5480,7 @@ function tagName$1(selector) {
 	return getDomProperty(node, "tagName").toLowerCase();
 }
 
-//#endregion
-//#region src/utility/selection.js
+// src/utility/selection.js
 /** @import { NodeInput } from '../helpers.js'; */
 /**
 * Inserts each node after the selection.
@@ -5650,8 +5596,7 @@ function wrapSelection$1(selector) {
 	for (const node of nodes.reverse()) range.insertNode(node);
 }
 
-//#endregion
-//#region src/query/utility/selection.js
+// src/query/utility/selection.js
 /** @import QuerySet from '../query-set.js'; */
 /**
 * Inserts each node after the selection.
@@ -5694,8 +5639,7 @@ function wrapSelection() {
 	return this;
 }
 
-//#endregion
-//#region src/utility/tests.js
+// src/utility/tests.js
 /** @import { ElementInput } from '../helpers.js'; */
 /** @import { NodeFilterInput } from '../filters.js'; */
 /** @import { NodeInput } from '../helpers.js'; */
@@ -5932,8 +5876,7 @@ function isVisible$1(selector) {
 	});
 }
 
-//#endregion
-//#region src/query/utility/tests.js
+// src/query/utility/tests.js
 /** @import { NodeFilterInput } from '../../filters.js'; */
 /** @import { NodeInput } from '../../helpers.js'; */
 /** @import QuerySet from '../query-set.js'; */
@@ -6081,8 +6024,7 @@ function isVisible() {
 	return isVisible$1(this);
 }
 
-//#endregion
-//#region src/query/utility/utility.js
+// src/query/utility/utility.js
 /** @import { NodeFilterInput } from '../../filters.js'; */
 /** @import { QueryContextInput } from '../../traversal/find.js'; */
 /** @import { QueryInput } from '../../helpers.js'; */
@@ -6180,8 +6122,7 @@ function tagName() {
 	return tagName$1(this);
 }
 
-//#endregion
-//#region src/query/query-set.js
+// src/query/query-set.js
 var methods = {
 	add,
 	addClass,
@@ -6362,8 +6303,7 @@ for (const [name, method] of Object.entries(methods)) Object.defineProperty(Quer
 });
 var query_set_default = QuerySet;
 
-//#endregion
-//#region src/query/query.js
+// src/query/query.js
 /** @import { QueryContextInput } from '../traversal/find.js'; */
 /** @import { QueryInput } from '../helpers.js'; */
 /**
@@ -6404,8 +6344,7 @@ function queryOne(selector, context = null) {
 	return new query_set_default(node ? [node] : []);
 }
 
-//#endregion
-//#region src/scripts/scripts.js
+// src/scripts/scripts.js
 /** @typedef {Record<string, *>} ScriptAttributes */
 /** @typedef {string|ScriptAttributes} ScriptSource */
 /**
@@ -6470,8 +6409,7 @@ function loadScripts(urls, { cache = true, context = getContext() } = {}) {
 	})));
 }
 
-//#endregion
-//#region src/styles/styles.js
+// src/styles/styles.js
 /** @typedef {Record<string, *>} StyleAttributes */
 /** @typedef {string|StyleAttributes} StyleSource */
 /**
@@ -6517,8 +6455,7 @@ function loadStyles(urls, { cache = true, context = getContext() } = {}) {
 	})));
 }
 
-//#endregion
-//#region src/utility/sanitize.js
+// src/utility/sanitize.js
 /** @typedef {Record<string, Array<string|RegExp>>} AllowedTags */
 /**
 * Sanitizes a HTML string.
@@ -6572,8 +6509,7 @@ function sanitizeNode(node, allowedTags$2 = allowedTags) {
 	for (const child of childNodes) sanitizeNode(child, allowedTags$2);
 }
 
-//#endregion
-//#region src/fquery.js
+// src/fquery.js
 Object.assign(query, {
 	BORDER_BOX: 2,
 	CONTENT_BOX: 0,
@@ -6793,11 +6729,9 @@ Object.assign(query, {
 for (const [key, value] of Object.entries(_)) query[`_${key}`] = value;
 var fquery_default = query;
 
-//#endregion
-//#region src/index.js
+// src/index.js
 var register = (window, document) => registerGlobals(window, document, fquery_default);
 var src_default = isWindow(globalThis) ? register(globalThis) : register;
 
-//#endregion
 export { src_default as default };
 //# sourceMappingURL=fquery.esm.js.map
