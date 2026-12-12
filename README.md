@@ -21,7 +21,7 @@ Lightweight JavaScript library for DOM querying, traversal, manipulation, events
 - [`@fr0st/core`](https://www.npmjs.com/package/@fr0st/core) helpers exposed with an `_` prefix
 - JSDoc-powered IntelliSense
 
-Explore [the demo](./demo/index.html) for interactive examples.
+Try the [task board](./demo/index.html) to see how fQuery handles live search, drag-and-drop and form submission in one app.
 
 ## Installation
 
@@ -497,7 +497,7 @@ Static-only helpers are `$.getSelection()` and `$.extractSelection()`.
 - `sort()`: sort nodes by document position.
 - `tagName()`: return the first node's lowercase tag name.
 
-In the [badge demo](./demo/index.html), input events update the preview with `setText()`. Submitting the form displays the query string from `serialize()` without sending a request.
+The [task editor](./demo/assets/demo.js) uses `serializeArray()` to read the title, notes, status and priority. Each field has a unique name, so the handler can use `Object.fromEntries()` to turn the entries into a task.
 
 Forms include associated controls outside their DOM subtree. Disabled controls, disabled options, non-submitting controls, and controls inside `datalist` are excluded. `serializeArray()` preserves repeated names and original line endings; `serialize()` normalizes line endings in names and values to CRLF before encoding. Use `FormData` for file uploads.
 
@@ -550,7 +550,9 @@ The test server uses port `3004` by default. Set `PORT` to use a different port.
 
 `npm run test:headed` and `npm run test:ui` also use the existing bundles and open headed browsers or the Playwright UI.
 
-After building, open [`demo/index.html`](./demo/index.html) in your browser. The demo uses the local build and loads Frost UI styles from jsDelivr.
+After building, open [`demo/index.html`](./demo/index.html) in your browser. Drag a task between columns or open it to change its status with the keyboard. Search titles and notes, filter by priority or clear the sample tasks to start your own board.
+
+The demo uses the local fQuery build and loads Frost UI styles from jsDelivr. Tasks are saved in browser local storage when available. There is no backend or cross-device sync.
 
 ## License
 

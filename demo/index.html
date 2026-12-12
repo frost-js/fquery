@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>fQuery Demo</title>
+    <title>Task board · fQuery Demo</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fr0st/ui@4/dist/frost-ui.min.css">
     <link rel="stylesheet" href="assets/demo.css">
     <script src="../dist/fquery.js" defer></script>
@@ -12,7 +12,7 @@
 </head>
 
 <body>
-    <a class="visually-hidden-focusable btn btn-primary" href="#top">Skip to examples</a>
+    <a class="visually-hidden-focusable btn btn-primary" href="#top">Skip to board</a>
     <header class="navbar bg-glass sticky-top border-bottom">
         <div class="container d-flex align-items-center justify-content-between gap-3">
             <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="#top">
@@ -31,63 +31,114 @@
     </header>
 
     <main class="container py-4 py-lg-5" id="top" tabindex="-1">
-        <header class="mb-4">
-            <span class="badge bg-primary-subtle text-primary-subtle mb-3">DOM and events</span>
-            <h1 class="display-3">Make a <span class="text-gradient">conference badge.</span></h1>
-            <p class="lead text-body-secondary">Edit the form to update the preview, then see how fQuery encodes the fields.</p>
+        <header class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+            <div>
+                <h1 class="display-5 mb-2">Task board</h1>
+                <div class="d-flex align-items-center gap-3">
+                    <progress id="progress" aria-label="Board progress"></progress>
+                    <span class="small text-body-secondary" id="summary" role="status"></span>
+                </div>
+            </div>
+            <button class="btn btn-primary" id="new-task" type="button">
+                <span aria-hidden="true">＋</span> New task
+            </button>
         </header>
 
-        <div class="card overflow-hidden shadow-lg mb-4">
-            <div class="row g-0">
-                <form class="col-lg-6 p-4 p-md-5" id="registration">
-                    <h2 class="h4 mb-4">Registration</h2>
-                    <div class="mb-3">
-                        <label class="mb-2" for="name">Display name</label>
-                        <input class="input-outline" id="name" name="name" value="Alex Rivera" maxlength="40" required>
-                    </div>
-                    <div class="mb-4">
-                        <label class="mb-2" for="track">Conference track</label>
-                        <select class="input-outline" id="track" name="track">
-                            <option>Web development</option>
-                            <option>Design systems</option>
-                            <option>Accessibility</option>
-                        </select>
-                    </div>
-                    <label class="d-flex align-items-center gap-2 mb-4">
-                        <input type="checkbox" id="workshop" name="workshop" value="yes" checked>
-                        Include workshop access
-                    </label>
-                    <div class="d-flex flex-wrap gap-2">
-                        <button class="btn btn-primary" type="submit">Serialize form</button>
-                        <button class="btn btn-outline-secondary" type="reset">Reset</button>
-                    </div>
-                </form>
-
-                <section class="col-lg-6 bg-ambient p-4 p-md-5 d-flex flex-column justify-content-center align-items-center" aria-label="Live badge preview">
-                    <div class="demo-pass shadow-lg">
-                        <div class="demo-pass-header d-flex justify-content-between align-items-center">
-                            <span class="fw-bold fs-5">Frost Conf</span>
-                            <span class="font-monospace">N° 042</span>
-                        </div>
-                        <div class="p-4">
-                            <h2 class="h3 mb-1" id="badge-name"></h2>
-                            <p class="mb-0" id="badge-track"></p>
-                        </div>
-                        <div class="demo-pass-footer d-flex flex-wrap align-items-center justify-content-between gap-2 px-4 py-3">
-                            <span class="small fw-bold" id="badge-access"></span>
-                            <span class="demo-barcode" aria-hidden="true"></span>
-                        </div>
-                    </div>
-                </section>
-            </div>
+        <div class="board-tools mb-4" role="search" aria-label="Filter tasks">
+            <label class="search-box">
+                <span class="visually-hidden">Search tasks</span>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="10" cy="10" r="7"></circle>
+                    <path d="m15 15 6 6"></path>
+                </svg>
+                <input class="input-outline" type="search" id="search" placeholder="Search tasks">
+            </label>
+            <select class="input-outline" id="filter" aria-label="Filter by priority">
+                <option value="">All priorities</option>
+                <option value="High">High priority</option>
+                <option value="Medium">Medium priority</option>
+                <option value="Low">Low priority</option>
+            </select>
+            <button class="btn btn-link" type="button" id="clear-filters" hidden>Clear filters</button>
+            <button class="btn btn-link" type="button" id="clear-samples">Clear sample tasks</button>
         </div>
 
-        <section class="card card-body p-4 mb-3">
-            <h2 class="h4">Serialized form</h2>
-            <p class="text-body-secondary">The submit handler calls <code>$('#registration').serialize()</code>. Unchecked boxes are omitted. Nothing is sent to a server.</p>
-            <output class="font-monospace bg-body-secondary rounded p-3" id="result" for="name track workshop">Select “Serialize form” to see the query string.</output>
-        </section>
+        <div id="board">
+            <section class="lane" data-status="todo" aria-labelledby="todo-heading">
+                <h2 id="todo-heading">To do <span class="count"></span></h2>
+                <div class="tasks"></div>
+                <button class="add-task" type="button" aria-label="Add task to To do">＋ Add task</button>
+            </section>
+            <section class="lane" data-status="doing" aria-labelledby="doing-heading">
+                <h2 id="doing-heading">In progress <span class="count"></span></h2>
+                <div class="tasks"></div>
+                <button class="add-task" type="button" aria-label="Add task to In progress">＋ Add task</button>
+            </section>
+            <section class="lane" data-status="done" aria-labelledby="done-heading">
+                <h2 id="done-heading">Done <span class="count"></span></h2>
+                <div class="tasks"></div>
+                <button class="add-task" type="button" aria-label="Add task to Done">＋ Add task</button>
+            </section>
+        </div>
+
+        <template id="task-template">
+            <button type="button" class="task" draggable="true" aria-haspopup="dialog">
+                <span class="task-title"></span>
+                <span class="task-notes"></span>
+                <span class="priority"></span>
+            </button>
+        </template>
+
+        <div class="board-info small text-body-secondary my-3">
+            <span>Drag a task to another column or open it to edit its status.</span>
+            <span id="storage">Saved in this browser</span>
+        </div>
+
+        <div id="notice" class="rounded bg-body-secondary px-3 py-2 mb-3" hidden>
+            <span id="message"></span>
+            <button type="button" id="undo" class="btn btn-link btn-sm">Undo</button>
+        </div>
+
+        <details class="mt-4 border-top pt-3">
+            <summary class="fw-bold">How this board uses fQuery</summary>
+            <p class="mt-3">The board uses <code>clone()</code> to turn one HTML template into task cards and <code>setText()</code> to display your text. A single <code>addEventDelegate()</code> handler opens any card, including ones you just added.</p>
+            <p>The editor reads the form with <code>serializeArray()</code>. Search and priority changes filter the list in memory. Only the tasks are saved to local storage.</p>
+            <a href="assets/demo.js">View the board source</a>
+        </details>
     </main>
+
+    <dialog id="editor" aria-labelledby="editor-title">
+        <form id="task-form" class="p-4">
+            <h2 class="h4 mb-4" id="editor-title">New task</h2>
+            <label class="mb-2" for="task-title">Title</label>
+            <input class="input-outline mb-3" id="task-title" name="title" maxlength="100" required pattern=".*\S.*" autofocus>
+            <label class="mb-2" for="task-notes">Notes</label>
+            <textarea class="input-outline mb-3" id="task-notes" name="notes" rows="3" maxlength="1000"></textarea>
+            <div class="row g-3 mb-4">
+                <div class="col-sm-6">
+                    <label class="mb-2" for="task-status">Status</label>
+                    <select class="input-outline" id="task-status" name="status">
+                        <option value="todo">To do</option>
+                        <option value="doing">In progress</option>
+                        <option value="done">Done</option>
+                    </select>
+                </div>
+                <div class="col-sm-6">
+                    <label class="mb-2" for="task-priority">Priority</label>
+                    <select class="input-outline" id="task-priority" name="priority">
+                        <option>High</option>
+                        <option>Medium</option>
+                        <option>Low</option>
+                    </select>
+                </div>
+            </div>
+            <div class="d-flex flex-wrap align-items-center justify-content-end gap-2">
+                <button class="btn btn-outline-danger me-auto" type="button" id="delete">Delete</button>
+                <button class="btn btn-outline-secondary" type="button" id="cancel">Cancel</button>
+                <button class="btn btn-primary" type="submit" id="save">Create task</button>
+            </div>
+        </form>
+    </dialog>
 
     <footer class="border-top bg-glass">
         <div class="container py-4 d-flex flex-wrap justify-content-between gap-2">
