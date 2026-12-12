@@ -1,5 +1,7 @@
 import { expect, test } from '#test';
 
+test.use({ mockClock: true });
+
 test.describe('#setCookie', () => {
     test('sets a cookie', async ({ page }) => {
         expect(await page.evaluate(() => {
@@ -36,15 +38,7 @@ test.describe('#setCookie', () => {
             return myDoc.cookie;
         });
 
-        const match = cookie.match(/test=Test;expires=(.*)/);
-
-        expect(match).toBeTruthy();
-
-        const dateString = match[1];
-        const timestamp = new Date(dateString).getTime();
-
-        const now = new Date().getTime();
-        expect(now + 3540000 < timestamp && now + 3660000 > timestamp).toBeTruthy();
+        expect(cookie).toBe(`test=Test;expires=${new Date(3660000).toUTCString()}`);
     });
 
     test('sets a cookie with path', async ({ page }) => {

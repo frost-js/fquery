@@ -20,3 +20,15 @@ export async function setupClock(page) {
 export async function advanceClock(page, milliseconds) {
     await page.clock.runFor(milliseconds + 2);
 }
+
+/**
+ * Keep fractional 60 Hz ticks from landing just short of an exact loop boundary.
+ * @param {Page} page The Playwright page.
+ * @returns {Promise<void>} The promise.
+ */
+export async function setupLoopClock(page) {
+    await page.evaluate(() => {
+        const now = performance.now.bind(performance);
+        performance.now = () => Math.round(now() * 1000) / 1000;
+    });
+}

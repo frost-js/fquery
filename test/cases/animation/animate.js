@@ -2,7 +2,7 @@
 /** @import { animate } from '../../../src/animation/animate.js'; */
 
 import { expect, test } from '#test';
-import { advanceClock } from '../../setup/browser.js';
+import { advanceClock, setupLoopClock } from '../../setup/browser.js';
 import { expectAnimationState } from '../../support/assertions/animation.js';
 
 /**
@@ -116,6 +116,7 @@ export function animateTests(createAnimate) {
         }
 
         test('adds an animation to each node (infinite)', async ({ page }) => {
+            await setupLoopClock(page);
             const operation = await page.evaluateHandle(createAnimate);
 
             await operation.evaluate((operation, [nodes, options]) => {

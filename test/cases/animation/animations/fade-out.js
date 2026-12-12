@@ -2,7 +2,7 @@
 /** @import { AnimationOptions } from '../../../../src/animation/animation.js'; */
 
 import { test } from '#test';
-import { advanceClock } from '../../../setup/browser.js';
+import { advanceClock, setupLoopClock } from '../../../setup/browser.js';
 import { expectAnimationState } from '../../../support/assertions/animation.js';
 
 /**
@@ -113,6 +113,7 @@ export function fadeOutTests(fadeOut) {
         }
 
         test('adds a fade-out animation to each node (infinite)', async ({ page }) => {
+            await setupLoopClock(page);
             await page.evaluate(fadeOut, ['.animate', {
                 duration: 100,
                 type: 'linear',

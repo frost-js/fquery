@@ -38,6 +38,15 @@ jobs:
       - name: Run tests
         run: npm run test:browser -- --project=chromium --workers=4
 
+      - name: Upload Playwright traces
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: traces-chromium
+          path: test-results/**/trace.zip
+          if-no-files-found: ignore
+          retention-days: 7
+
       - name: Verify generated bundles are current
         run: |
           if [ -n "$(git status --porcelain --untracked-files=all -- dist)" ]; then

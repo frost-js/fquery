@@ -62,6 +62,15 @@ jobs:
         if: matrix.node-version == 24 && matrix.browser == 'chromium'
         run: npm run test:coverage -- --workers=4
 
+      - name: Upload Playwright traces
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: traces-node-${{ matrix.node-version }}-${{ matrix.browser }}
+          path: test-results/**/trace.zip
+          if-no-files-found: ignore
+          retention-days: 7
+
       - name: Upload coverage to Codecov
         if: matrix.node-version == 24 && matrix.browser == 'chromium'
         uses: codecov/codecov-action@v7

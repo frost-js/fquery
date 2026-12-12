@@ -23,6 +23,7 @@ export default defineConfig({
     use: {
         baseURL,
         headless: true,
+        trace: process.env.CI ? 'retain-on-failure' : 'off',
         viewport: {
             height: 600,
             width: 800,
