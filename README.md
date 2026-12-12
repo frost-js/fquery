@@ -21,6 +21,8 @@ Lightweight JavaScript library for DOM querying, traversal, manipulation, events
 - [`@fr0st/core`](https://www.npmjs.com/package/@fr0st/core) helpers exposed with an `_` prefix
 - JSDoc-powered IntelliSense
 
+Explore [the demo](./demo/index.html) for interactive examples.
+
 ## Installation
 
 ### Browser projects / bundlers
@@ -45,12 +47,12 @@ The ESM bundle imports `@fr0st/core`. Map that dependency when loading the bundl
 <script type="importmap">
 {
     "imports": {
-        "@fr0st/core": "https://cdn.jsdelivr.net/npm/@fr0st/core@latest/dist/frost-core.esm.min.js"
+        "@fr0st/core": "https://cdn.jsdelivr.net/npm/@fr0st/core@4/dist/frost-core.esm.min.js"
     }
 }
 </script>
 <script type="module">
-    import $ from 'https://cdn.jsdelivr.net/npm/@fr0st/query@latest/dist/fquery.esm.min.js';
+    import $ from 'https://cdn.jsdelivr.net/npm/@fr0st/query@5/dist/fquery.esm.min.js';
 
     $('.card').addClass('is-ready');
 </script>
@@ -63,7 +65,7 @@ Load the bundle from your own copy or a CDN:
 ```html
 <script src="/path/to/dist/fquery.min.js"></script>
 <!-- or -->
-<script src="https://cdn.jsdelivr.net/npm/@fr0st/query@latest/dist/fquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@fr0st/query@5/dist/fquery.min.js"></script>
 <script>
     $('.card').addClass('is-ready');
 </script>
@@ -495,6 +497,8 @@ Static-only helpers are `$.getSelection()` and `$.extractSelection()`.
 - `sort()`: sort nodes by document position.
 - `tagName()`: return the first node's lowercase tag name.
 
+In the [badge demo](./demo/index.html), input events update the preview with `setText()`. Submitting the form displays the query string from `serialize()` without sending a request.
+
 Forms include associated controls outside their DOM subtree. Disabled controls, disabled options, non-submitting controls, and controls inside `datalist` are excluded. `serializeArray()` preserves repeated names and original line endings; `serialize()` normalizes line endings in names and values to CRLF before encoding. Use `FormData` for file uploads.
 
 Additional static utilities are:
@@ -545,6 +549,8 @@ After building, `npm run test:coverage` runs Chromium tests and writes coverage 
 The test server uses port `3004` by default. Set `PORT` to use a different port.
 
 `npm run test:headed` and `npm run test:ui` also use the existing bundles and open headed browsers or the Playwright UI.
+
+After building, open [`demo/index.html`](./demo/index.html) in your browser. The demo uses the local build and loads Frost UI styles from jsDelivr.
 
 ## License
 

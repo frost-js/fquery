@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>fQuery Demo</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fr0st/ui@4/dist/frost-ui.min.css">
+    <link rel="stylesheet" href="assets/demo.css">
+    <script src="../dist/fquery.js" defer></script>
+    <script src="assets/demo.js" defer></script>
+</head>
+
+<body>
+    <a class="visually-hidden-focusable btn btn-primary" href="#top">Skip to examples</a>
+    <header class="navbar bg-glass sticky-top border-bottom">
+        <div class="container d-flex align-items-center justify-content-between gap-3">
+            <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="#top">
+                <span class="badge bg-primary bg-gradient shadow-glow fs-5" aria-hidden="true">F</span>
+                <span>fQuery</span>
+            </a>
+            <div class="d-flex align-items-center gap-2">
+                <label class="small fw-bold mb-0" for="demo-theme">Theme</label>
+                <select class="input-outline input-sm w-auto rounded-pill" id="demo-theme" data-demo-theme>
+                    <option value="system">System</option>
+                    <option value="light">Light</option>
+                    <option value="dark">Dark</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <main class="container py-4 py-lg-5" id="top" tabindex="-1">
+        <header class="mb-4">
+            <span class="badge bg-primary-subtle text-primary-subtle mb-3">DOM and events</span>
+            <h1 class="display-3">Make a <span class="text-gradient">conference badge.</span></h1>
+            <p class="lead text-body-secondary">Edit the form to update the preview, then see how fQuery encodes the fields.</p>
+        </header>
+
+        <div class="card overflow-hidden shadow-lg mb-4">
+            <div class="row g-0">
+                <form class="col-lg-6 p-4 p-md-5" id="registration">
+                    <h2 class="h4 mb-4">Registration</h2>
+                    <div class="mb-3">
+                        <label class="mb-2" for="name">Display name</label>
+                        <input class="input-outline" id="name" name="name" value="Alex Rivera" maxlength="40" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="mb-2" for="track">Conference track</label>
+                        <select class="input-outline" id="track" name="track">
+                            <option>Web development</option>
+                            <option>Design systems</option>
+                            <option>Accessibility</option>
+                        </select>
+                    </div>
+                    <label class="d-flex align-items-center gap-2 mb-4">
+                        <input type="checkbox" id="workshop" name="workshop" value="yes" checked>
+                        Include workshop access
+                    </label>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button class="btn btn-primary" type="submit">Serialize form</button>
+                        <button class="btn btn-outline-secondary" type="reset">Reset</button>
+                    </div>
+                </form>
+
+                <section class="col-lg-6 bg-ambient p-4 p-md-5 d-flex flex-column justify-content-center align-items-center" aria-label="Live badge preview">
+                    <div class="demo-pass shadow-lg">
+                        <div class="demo-pass-header d-flex justify-content-between align-items-center">
+                            <span class="fw-bold fs-5">Frost Conf</span>
+                            <span class="font-monospace">N° 042</span>
+                        </div>
+                        <div class="p-4">
+                            <h2 class="h3 mb-1" id="badge-name"></h2>
+                            <p class="mb-0" id="badge-track"></p>
+                        </div>
+                        <div class="demo-pass-footer d-flex flex-wrap align-items-center justify-content-between gap-2 px-4 py-3">
+                            <span class="small fw-bold" id="badge-access"></span>
+                            <span class="demo-barcode" aria-hidden="true"></span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <section class="card card-body p-4 mb-3">
+            <h2 class="h4">Serialized form</h2>
+            <p class="text-body-secondary">The submit handler calls <code>$('#registration').serialize()</code>. Unchecked boxes are omitted. Nothing is sent to a server.</p>
+            <output class="font-monospace bg-body-secondary rounded p-3" id="result" for="name track workshop">Select “Serialize form” to see the query string.</output>
+        </section>
+    </main>
+
+    <footer class="border-top bg-glass">
+        <div class="container py-4 d-flex flex-wrap justify-content-between gap-2">
+            <span class="text-body-secondary">fQuery</span>
+            <div class="d-flex gap-3">
+                <a href="../README.md">API reference</a>
+                <a href="https://github.com/frost-js/fquery">View the repository</a>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
