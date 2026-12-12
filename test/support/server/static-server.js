@@ -15,6 +15,8 @@ const routes = new Map([
     ['/assets/test2.css', { contentType: css, file: new URL('../assets/test2.css', import.meta.url) }],
 ]);
 
+routes.set('/__ready/fquery', routes.get('/'));
+
 const server = createServer(async (request, response) => {
     const url = new URL(request.url ?? '/', 'http://localhost');
     const route = routes.get(url.pathname);
@@ -42,4 +44,4 @@ const server = createServer(async (request, response) => {
     }
 });
 
-server.listen(Number(process.env.PORT ?? 3001));
+server.listen(Number(process.env.PORT ?? 3004));

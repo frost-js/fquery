@@ -1,5 +1,5 @@
 import * as _ from "@fr0st/core";
-import { callDomMethod, camelCase, clamp, clampPercent, dist, escapeRegExp, evaluate, extend, getDomProperty, isArray, isDocument, isElement, isFragment, isFunction, isNode, isNumeric, isObject, isPlainObject, isShadow, isString, isUndefined, isWindow, kebabCase, merge, unique, wrap } from "@fr0st/core";
+import { callDomMethod, camelCase, clamp, clampPercent, dist, escapeRegExp, evaluate, extend, getDomProperty, isArray, isDocument, isElement, isFragment, isFunction, isNode, isNumeric, isObject, isPlainObject, isShadow, isString, isUndefined, isWindow, kebabCase, merge, unique, wrap as wrap$2 } from "@fr0st/core";
 
 // src/ajax/helpers.js
 /** @typedef {{name: string, value: *}} FormEntry */
@@ -2212,7 +2212,7 @@ function create(tagName = "div", options = {}) {
 	if ("html" in options) node.innerHTML = options.html;
 	else if ("text" in options) node.textContent = options.text;
 	if ("class" in options) {
-		const classes = parseClasses(wrap(options.class));
+		const classes = parseClasses(wrap$2(options.class));
 		getDomProperty(node, "classList").add(...classes);
 	}
 	if ("style" in options) for (let [style, value] of Object.entries(options.style)) {
@@ -3400,7 +3400,7 @@ function unwrap$1(selector, nodeFilter) {
 * @param {NodeInput} selector The input node(s), or a query selector string.
 * @param {NodeInput} otherSelector The other node(s), or a query selector or HTML string.
 */
-function wrap$2(selector, otherSelector) {
+function wrap$1(selector, otherSelector) {
 	const nodes = parseNodes(selector, { node: true });
 	const others = parseNodes(otherSelector, {
 		fragment: true,
@@ -4351,8 +4351,8 @@ function unwrap(nodeFilter) {
 * @param {NodeInput} otherSelector The other node(s), or a query selector or HTML string.
 * @returns {QuerySet} The QuerySet object.
 */
-function wrap$1(otherSelector) {
-	wrap$2(this, otherSelector);
+function wrap(otherSelector) {
+	wrap$1(this, otherSelector);
 	return this;
 }
 /**
@@ -6290,7 +6290,7 @@ var methods = {
 	withData,
 	withDescendent,
 	withProperty,
-	wrap: wrap$1,
+	wrap,
 	wrapAll,
 	wrapInner,
 	wrapSelection
@@ -6721,7 +6721,7 @@ Object.assign(query, {
 	withData: withData$1,
 	withDescendent: withDescendent$1,
 	withProperty: withProperty$1,
-	wrap: wrap$2,
+	wrap: wrap$1,
 	wrapAll: wrapAll$1,
 	wrapInner: wrapInner$1,
 	wrapSelection: wrapSelection$1
