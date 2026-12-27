@@ -1,42 +1,7 @@
 import * as _ from "@fr0st/core";
 import { callDomMethod, camelCase, clamp, clampPercent, dist, escapeRegExp, evaluate, extend, getDomProperty, isArray, isDocument, isElement, isFragment, isFunction, isNode, isNumeric, isObject, isPlainObject, isShadow, isString, isUndefined, isWindow, kebabCase, merge, unique, wrap as wrap$2 } from "@fr0st/core";
 
-// src/ajax/helpers.js
-/** @typedef {{name: string, value: *}} FormEntry */
-/** @typedef {FormEntry[]|Record<string, *>} FormInput */
-/** @typedef {[string, *]} ParamEntry */
-/**
-* Appends a query string to a URL.
-* @param {string} url The input URL.
-* @param {string} key The query string key.
-* @param {string|number} value The query string value.
-* @param {string} [baseUri] The base URI. Defaults to the configured window's document base URI.
-* @returns {string} The new URL.
-*/
-function appendQueryString(url, key, value, baseUri) {
-	const urlData = createUrl(url, baseUri);
-	urlData.searchParams.append(key, value);
-	return urlData.toString();
-}
-/**
-* Creates URLSearchParams from input data.
-* @param {*} data The input data.
-* @returns {URLSearchParams} The URLSearchParams.
-*/
-function createSearchParams(data) {
-	const { URLSearchParams } = getWindow();
-	return new URLSearchParams(data);
-}
-/**
-* Creates a URL from a URL string.
-* @param {string} url The URL.
-* @param {string} [baseUri] The base URI. Defaults to the configured window's document base URI.
-* @returns {URL} The URL.
-*/
-function createUrl(url, baseUri = getDomProperty(getWindow().document, "baseURI")) {
-	const { URL } = getWindow();
-	return new URL(url, baseUri);
-}
+// src/ajax/headers.js
 /**
 * Merges headers case-insensitively, preserving the last value and spelling.
 * @param {...(Record<string, string>|null|undefined)} sources The header collections, in precedence order.
@@ -46,51 +11,6 @@ function mergeHeaders(...sources) {
 	const headers = /* @__PURE__ */ new Map();
 	for (const source of sources) for (const [key, value] of Object.entries(source || {})) headers.set(key.toLowerCase(), [key, value]);
 	return Object.fromEntries(headers.values());
-}
-/**
-* Returns a FormData object from form entries or a data object.
-* @param {FormInput} data The input data.
-* @returns {FormData} The parsed FormData object.
-*/
-function parseFormData(data) {
-	const { FormData } = getWindow();
-	const values = parseValues(data);
-	const formData = new FormData();
-	for (const [key, value] of values) formData.append(key, value);
-	return formData;
-}
-/**
-* Returns a URI-encoded attribute string from form entries or a data object.
-* @param {FormInput} data The input data.
-* @returns {string} The URI-encoded attribute string.
-*/
-function parseParams(data) {
-	return parseValues(data).map(([key, value]) => `${encodeURIComponent(key)}=${encodeURIComponent(value)}`).join("&");
-}
-/**
-* Returns flattened parameter entries for a key and value.
-* @param {string} key The input key.
-* @param {*} [value] The input value.
-* @returns {ParamEntry[]} The parsed parameter entries.
-*/
-function parseValue(key, value) {
-	if (value === null || isUndefined(value)) return [];
-	if (isArray(value)) {
-		if (key.substring(key.length - 2) !== "[]") key += "[]";
-		return value.flatMap((val) => parseValue(key, val));
-	}
-	if (isPlainObject(value)) return Object.entries(value).flatMap(([subKey, val]) => parseValue(`${key}[${subKey}]`, val));
-	return [[key, value]];
-}
-/**
-* Returns flattened parameter entries from form entries or a data object.
-* @param {FormInput} data The input data.
-* @returns {ParamEntry[]} The parsed parameter entries.
-*/
-function parseValues(data) {
-	if (isArray(data)) return data.flatMap((value) => parseValue(value.name, value.value));
-	if (isObject(data)) return Object.entries(data).flatMap(([key, value]) => parseValue(key, value));
-	return data;
 }
 
 // src/config.js
@@ -197,6 +117,88 @@ function setWindow(window) {
 */
 function useTimeout(enable = true) {
 	config.useTimeout = enable;
+}
+
+// src/ajax/helpers.js
+/** @typedef {{name: string, value: *}} FormEntry */
+/** @typedef {FormEntry[]|Record<string, *>} FormInput */
+/** @typedef {[string, *]} ParamEntry */
+/**
+* Appends a query string to a URL.
+* @param {string} url The input URL.
+* @param {string} key The query string key.
+* @param {string|number} value The query string value.
+* @param {string} [baseUri] The base URI. Defaults to the configured window's document base URI.
+* @returns {string} The new URL.
+*/
+function appendQueryString(url, key, value, baseUri) {
+	const urlData = createUrl(url, baseUri);
+	urlData.searchParams.append(key, value);
+	return urlData.toString();
+}
+/**
+* Creates URLSearchParams from input data.
+* @param {*} data The input data.
+* @returns {URLSearchParams} The URLSearchParams.
+*/
+function createSearchParams(data) {
+	const { URLSearchParams } = getWindow();
+	return new URLSearchParams(data);
+}
+/**
+* Creates a URL from a URL string.
+* @param {string} url The URL.
+* @param {string} [baseUri] The base URI. Defaults to the configured window's document base URI.
+* @returns {URL} The URL.
+*/
+function createUrl(url, baseUri = getDomProperty(getWindow().document, "baseURI")) {
+	const { URL } = getWindow();
+	return new URL(url, baseUri);
+}
+/**
+* Returns a FormData object from form entries or a data object.
+* @param {FormInput} data The input data.
+* @returns {FormData} The parsed FormData object.
+*/
+function parseFormData(data) {
+	const { FormData } = getWindow();
+	const values = parseValues(data);
+	const formData = new FormData();
+	for (const [key, value] of values) formData.append(key, value);
+	return formData;
+}
+/**
+* Returns a URI-encoded attribute string from form entries or a data object.
+* @param {FormInput} data The input data.
+* @returns {string} The URI-encoded attribute string.
+*/
+function parseParams(data) {
+	return parseValues(data).map(([key, value]) => `${encodeURIComponent(key)}=${encodeURIComponent(value)}`).join("&");
+}
+/**
+* Returns flattened parameter entries for a key and value.
+* @param {string} key The input key.
+* @param {*} [value] The input value.
+* @returns {ParamEntry[]} The parsed parameter entries.
+*/
+function parseValue(key, value) {
+	if (value === null || isUndefined(value)) return [];
+	if (isArray(value)) {
+		if (key.substring(key.length - 2) !== "[]") key += "[]";
+		return value.flatMap((val) => parseValue(key, val));
+	}
+	if (isPlainObject(value)) return Object.entries(value).flatMap(([subKey, val]) => parseValue(`${key}[${subKey}]`, val));
+	return [[key, value]];
+}
+/**
+* Returns flattened parameter entries from form entries or a data object.
+* @param {FormInput} data The input data.
+* @returns {ParamEntry[]} The parsed parameter entries.
+*/
+function parseValues(data) {
+	if (isArray(data)) return data.flatMap((value) => parseValue(value.name, value.value));
+	if (isObject(data)) return Object.entries(data).flatMap(([key, value]) => parseValue(key, value));
+	return data;
 }
 
 // src/ajax/ajax-request.js
@@ -2816,25 +2818,32 @@ function distToNode$1(selector, otherSelector) {
 	return distTo$1(selector, otherCenter.x, otherCenter.y);
 }
 /**
-* Gets the nearest node to an X,Y position in the Window.
+* Gets the nearest node to a point, optionally retaining its measured bounds.
 * @param {ElementInput} selector The input node(s), or a query selector string.
 * @param {number} x The X co-ordinate.
 * @param {number} y The Y co-ordinate.
-* @param {OffsetOptions} [options] The positioning options.
-* @returns {Element|undefined} The nearest element, or `undefined` if none matches.
+* @param {OffsetOptions & {withRect?: boolean}} [options] Include the rectangle with the result when requested.
+* @returns {Element|{node: Element, rect: DOMRect}|undefined} The nearest match, if any.
 */
-function nearestTo$1(selector, x, y, { offset = false } = {}) {
+function nearestTo$1(selector, x, y, { offset = false, withRect = false } = {}) {
 	let closest;
-	let closestDistance = Number.MAX_VALUE;
-	const nodes = parseNodes(selector);
-	for (const node of nodes) {
-		const dist = distTo$1(node, x, y, { offset });
-		if (dist < closestDistance) {
-			closestDistance = dist;
+	let bounds;
+	let closestDistance = 1e400;
+	for (const node of parseNodes(selector)) {
+		const box = rect$1(node, { offset });
+		const dx = box.left + box.width / 2 - x;
+		const dy = box.top + box.height / 2 - y;
+		const squared = dx * dx + dy * dy;
+		if (squared < closestDistance) {
+			closestDistance = squared;
 			closest = node;
+			bounds = box;
 		}
 	}
-	return closest;
+	return withRect && closest ? {
+		node: closest,
+		rect: bounds
+	} : closest;
 }
 /**
 * Gets the nearest node to another node.
@@ -3238,6 +3247,7 @@ function registerGlobals(window, document, query) {
 * @param {Node|null} reference The following sibling, or null to append.
 */
 function insertNode(parent, node, reference) {
+	if (node === reference || getDomProperty(node, "parentNode") === parent && getDomProperty(node, "nextSibling") === reference) return;
 	if (getDomProperty(node, "isConnected") && getDomProperty(parent, "isConnected") && getDomProperty(node, "ownerDocument") === getDomProperty(parent, "ownerDocument") && typeof getDomProperty(parent, "moveBefore") === "function") callDomMethod(parent, "moveBefore", node, reference);
 	else callDomMethod(parent, "insertBefore", node, reference);
 }
@@ -5655,6 +5665,15 @@ function wrapSelection() {
 /** @import { NodeInput } from '../helpers.js'; */
 /** @import { QueryInput } from '../helpers.js'; */
 /**
+* Tests inclusive containment, including text nodes and detached trees.
+* @param {Node|null|undefined} parent The candidate ancestor.
+* @param {Node|null|undefined} node The candidate descendant.
+* @returns {boolean} Whether parent equals or contains node.
+*/
+function containsNode(parent, node) {
+	return Boolean(parent && node) && callDomMethod(parent, "contains", node);
+}
+/**
 * Checks whether any of the nodes has an animation.
 * @param {ElementInput} selector The input node(s), or a query selector string.
 * @returns {boolean} Whether any of the nodes has an animation.
@@ -6556,6 +6575,7 @@ Object.assign(query, {
 	commonAncestor: commonAncestor$1,
 	connected: connected$1,
 	constrain: constrain$1,
+	containsNode,
 	contents: contents$1,
 	create,
 	createComment,

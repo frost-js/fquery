@@ -34,7 +34,7 @@ import { find, findByClass, findById, findByTag, findOne, findOneByClass, findOn
 import { child, children, closest, commonAncestor, contents, fragment, next, nextAll, offsetParent, parent, parents, prev, prevAll, shadow, siblings } from './traversal/traversal.js';
 import { sanitize } from './utility/sanitize.js';
 import { afterSelection, beforeSelection, extractSelection, getSelection, select, selectAll, wrapSelection } from './utility/selection.js';
-import { hasAnimation, hasAttribute, hasChildren, hasClass, hasCssAnimation, hasCssTransition, hasData, hasDataset, hasDescendent, hasFragment, hasProperty, hasShadow, is, isConnected, isEqual, isFixed, isHidden, isSame, isVisible } from './utility/tests.js';
+import { containsNode, hasAnimation, hasAttribute, hasChildren, hasClass, hasCssAnimation, hasCssTransition, hasData, hasDataset, hasDescendent, hasFragment, hasProperty, hasShadow, is, isConnected, isEqual, isFixed, isHidden, isSame, isVisible } from './utility/tests.js';
 import { exec, index, indexOf, normalize, serialize, serializeArray, sort, tagName } from './utility/utility.js';
 import { BORDER_BOX, CONTENT_BOX, MARGIN_BOX, PADDING_BOX, SCROLL_BOX } from './vars.js';
 
@@ -74,6 +74,7 @@ Object.assign(query, {
     commonAncestor,
     connected,
     constrain,
+    containsNode,
     contents,
     create,
     createComment,

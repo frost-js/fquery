@@ -11,6 +11,13 @@ import { clone } from './manipulation.js';
  * @param {Node|null} reference The following sibling, or null to append.
  */
 function insertNode(parent, node, reference) {
+    if (node === reference || (
+        getDomProperty(node, 'parentNode') === parent &&
+        getDomProperty(node, 'nextSibling') === reference
+    )) {
+        return;
+    }
+
     if (
         getDomProperty(node, 'isConnected') &&
         getDomProperty(parent, 'isConnected') &&

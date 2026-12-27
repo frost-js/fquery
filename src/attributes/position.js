@@ -172,28 +172,32 @@ export function distToNode(selector, otherSelector) {
 }
 
 /**
- * Gets the nearest node to an X,Y position in the Window.
+ * Gets the nearest node to a point, optionally retaining its measured bounds.
  * @param {ElementInput} selector The input node(s), or a query selector string.
  * @param {number} x The X co-ordinate.
  * @param {number} y The Y co-ordinate.
- * @param {OffsetOptions} [options] The positioning options.
- * @returns {Element|undefined} The nearest element, or `undefined` if none matches.
+ * @param {OffsetOptions & {withRect?: boolean}} [options] Include the rectangle with the result when requested.
+ * @returns {Element|{node: Element, rect: DOMRect}|undefined} The nearest match, if any.
  */
-export function nearestTo(selector, x, y, { offset = false } = {}) {
+export function nearestTo(selector, x, y, { offset = false, withRect = false } = {}) {
     let closest;
-    let closestDistance = Number.MAX_VALUE;
+    let bounds;
+    let closestDistance = Infinity;
 
-    const nodes = parseNodes(selector);
+    for (const node of parseNodes(selector)) {
+        const box = rect(node, { offset });
+        const dx = box.left + box.width / 2 - x;
+        const dy = box.top + box.height / 2 - y;
+        const squared = dx * dx + dy * dy;
 
-    for (const node of nodes) {
-        const dist = distTo(node, x, y, { offset });
-        if (dist < closestDistance) {
-            closestDistance = dist;
+        if (squared < closestDistance) {
+            closestDistance = squared;
             closest = node;
+            bounds = box;
         }
     }
 
-    return closest;
+    return withRect && closest ? { node: closest, rect: bounds } : closest;
 }
 
 /**

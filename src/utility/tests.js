@@ -12,6 +12,16 @@ import { closest } from '../traversal/traversal.js';
 import { animations, data } from '../vars.js';
 
 /**
+ * Tests inclusive containment, including text nodes and detached trees.
+ * @param {Node|null|undefined} parent The candidate ancestor.
+ * @param {Node|null|undefined} node The candidate descendant.
+ * @returns {boolean} Whether parent equals or contains node.
+ */
+export function containsNode(parent, node) {
+    return Boolean(parent && node) && callDomMethod(parent, 'contains', node);
+}
+
+/**
  * Checks whether any of the nodes has an animation.
  * @param {ElementInput} selector The input node(s), or a query selector string.
  * @returns {boolean} Whether any of the nodes has an animation.

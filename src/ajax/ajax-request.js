@@ -1,6 +1,7 @@
 import { extend, isObject } from '@fr0st/core';
 import { getAjaxDefaults, getWindow } from '../config.js';
-import { appendQueryString, createSearchParams, createUrl, mergeHeaders, parseFormData, parseParams } from './helpers.js';
+import { mergeHeaders } from './headers.js';
+import { appendQueryString, createSearchParams, createUrl, parseFormData, parseParams } from './helpers.js';
 
 /**
  * @typedef {boolean|string|Array<*>|Record<string, *>|FormData|null} AjaxData

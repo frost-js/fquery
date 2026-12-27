@@ -4,6 +4,21 @@ import { expect, test } from '#test';
 test.describe('#nearestTo', () => {
     test.beforeEach(setup);
 
+    test('returns the measured rectangle on request and preserves empty results', async ({ page }) => {
+        const state = await page.evaluate(() => {
+            const node = document.getElementById('test1');
+            const { x, y } = $.center(node);
+            const { node: match, rect } = $.nearestTo('div', x, y, { withRect: true });
+            return [
+                match === node,
+                rect.left + rect.width / 2 === x,
+                rect.top + rect.height / 2 === y,
+                $.nearestTo([], x, y, { withRect: true }) === undefined,
+            ];
+        });
+        expect(state).toEqual([true, true, true, true]);
+    });
+
     nearestToTests((args) => [$.nearestTo(...args).id]);
 
     test('returns a node centred on the position', async ({ page }) => {
