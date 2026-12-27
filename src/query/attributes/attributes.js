@@ -1,7 +1,7 @@
 /** @import { AttributeValues } from '../../attributes/attributes.js'; */
 /** @import QuerySet from '../query-set.js'; */
 
-import { getAttribute as _getAttribute, getDataset as _getDataset, getHtml as _getHtml, getProperty as _getProperty, getText as _getText, getValue as _getValue, removeAttribute as _removeAttribute, removeDataset as _removeDataset, removeProperty as _removeProperty, setAttribute as _setAttribute, setDataset as _setDataset, setHtml as _setHtml, setProperty as _setProperty, setText as _setText, setValue as _setValue } from '../../attributes/attributes.js';
+import { getAttribute as _getAttribute, getDataset as _getDataset, getHtml as _getHtml, getProperty as _getProperty, getSelectedValues as _getSelectedValues, getText as _getText, getValue as _getValue, removeAttribute as _removeAttribute, removeDataset as _removeDataset, removeProperty as _removeProperty, setAttribute as _setAttribute, setDataset as _setDataset, setHtml as _setHtml, setProperty as _setProperty, setSelectedValues as _setSelectedValues, setText as _setText, setValue as _setValue } from '../../attributes/attributes.js';
 
 /**
  * Gets attribute value(s) for the first node.
@@ -36,6 +36,13 @@ export function getHtml() {
  */
 export function getProperty(property) {
     return _getProperty(this, property);
+}
+
+/**
+ * @returns {string[]|undefined} The first select's values in document order.
+ */
+export function getSelectedValues() {
+    return _getSelectedValues(this);
 }
 
 /**
@@ -130,6 +137,16 @@ export function setHtml(html) {
  */
 export function setProperty(property, value) {
     _setProperty(this, property, value);
+
+    return this;
+}
+
+/**
+ * @param {Array<string|number>} values The selected option values.
+ * @returns {QuerySet} The QuerySet object.
+ */
+export function setSelectedValues(values) {
+    _setSelectedValues(this, values);
 
     return this;
 }

@@ -93,6 +93,21 @@ export function getProperty(selector, property) {
 }
 
 /**
+ * Reads selected values in document order, including disabled options.
+ * @param {ElementInput} selector The select element(s) or a query selector.
+ * @returns {string[]|undefined} The first select's values, or undefined for a missing or non-select node.
+ */
+export function getSelectedValues(selector) {
+    const node = parseNode(selector);
+    if (!node || getDomProperty(node, 'localName') !== 'select') {
+        return;
+    }
+
+    const options = getDomProperty(node, 'selectedOptions');
+    return Array.from(options, (option) => getDomProperty(option, 'value'));
+}
+
+/**
  * Gets the text contents of the first node.
  * @param {ElementInput} selector The input node(s), or a query selector string.
  * @returns {string|null|undefined} The text contents, or `undefined` if no element matches.
@@ -231,6 +246,32 @@ export function setProperty(selector, property, value) {
     for (const [key, value] of Object.entries(properties)) {
         for (const node of nodes) {
             node[key] = value;
+        }
+    }
+}
+
+/**
+ * Selects matching options without dispatching events. An empty selection clears the control.
+ * @param {ElementInput} selector The select element(s) or a query selector.
+ * @param {Array<string|number>} values The selected values.
+ */
+export function setSelectedValues(selector, values) {
+    const selected = new Set(values.map(String));
+
+    for (const node of parseNodes(selector)) {
+        if (getDomProperty(node, 'localName') !== 'select') {
+            continue;
+        }
+
+        const multiple = getDomProperty(node, 'multiple');
+        node.selectedIndex = -1;
+        for (const option of getDomProperty(node, 'options')) {
+            if (selected.has(getDomProperty(option, 'value'))) {
+                option.selected = true;
+                if (!multiple) {
+                    break;
+                }
+            }
         }
     }
 }

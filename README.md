@@ -245,6 +245,7 @@ Getter methods read the first matching node. Setter and removal methods apply to
 - `getDataset(key?)` / `setDataset(key, value)` / `removeDataset(key)`: parsed and serialized `dataset` values.
 - `getHtml()` / `setHtml(html)`: HTML content.
 - `getText()` / `setText(text)`: text content.
+- `getSelectedValues()` / `setSelectedValues(values)` read selected option values in document order and update selections without emitting events. Pass an empty array to clear. Single selects use the first matching option.
 - `getValue()` / `setValue(value)`: form-control values.
 
 Omitting the key from `getAttribute()` or `getDataset()` returns all values. `setAttribute()`, `setProperty()`, and `setDataset()` also accept an object of keys and values. `hasDataset()` checks attribute presence, including empty values.

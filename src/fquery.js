@@ -5,7 +5,7 @@ import { animate, stop } from './animation/animate.js';
 import AnimationSet from './animation/animation-set.js';
 import Animation from './animation/animation.js';
 import { dropIn, dropOut, fadeIn, fadeOut, rotateIn, rotateOut, slideIn, slideOut, squeezeIn, squeezeOut } from './animation/animations.js';
-import { getAttribute, getDataset, getHtml, getProperty, getText, getValue, removeAttribute, removeDataset, removeProperty, setAttribute, setDataset, setHtml, setProperty, setText, setValue } from './attributes/attributes.js';
+import { getAttribute, getDataset, getHtml, getProperty, getSelectedValues, getText, getValue, removeAttribute, removeDataset, removeProperty, setAttribute, setDataset, setHtml, setProperty, setSelectedValues, setText, setValue } from './attributes/attributes.js';
 import { cloneData, getData, removeData, setData } from './attributes/data.js';
 import { center, constrain, distTo, distToNode, nearestTo, nearestToNode, percentX, percentY, position, rect } from './attributes/position.js';
 import { getScrollX, getScrollY, setScroll, setScrollX, setScrollY } from './attributes/scroll.js';
@@ -122,6 +122,7 @@ Object.assign(query, {
     getScrollY,
     getSelection,
     getStyle,
+    getSelectedValues,
     getText,
     getValue,
     getWindow,
@@ -220,6 +221,7 @@ Object.assign(query, {
     setScrollY,
     setStyle,
     setStyleLock,
+    setSelectedValues,
     setText,
     setValue,
     setWindow,

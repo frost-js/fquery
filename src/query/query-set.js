@@ -1,6 +1,6 @@
 import { animate, stop } from './animation/animate.js';
 import { dropIn, dropOut, fadeIn, fadeOut, rotateIn, rotateOut, slideIn, slideOut, squeezeIn, squeezeOut } from './animation/animations.js';
-import { getAttribute, getDataset, getHtml, getProperty, getText, getValue, removeAttribute, removeDataset, removeProperty, setAttribute, setDataset, setHtml, setProperty, setText, setValue } from './attributes/attributes.js';
+import { getAttribute, getDataset, getHtml, getProperty, getSelectedValues, getText, getValue, removeAttribute, removeDataset, removeProperty, setAttribute, setDataset, setHtml, setProperty, setSelectedValues, setText, setValue } from './attributes/attributes.js';
 import { cloneData, getData, removeData, setData } from './attributes/data.js';
 import { center, constrain, distTo, distToNode, nearestTo, nearestToNode, percentX, percentY, position, rect } from './attributes/position.js';
 import { getScrollX, getScrollY, setScroll, setScrollX, setScrollY } from './attributes/scroll.js';
@@ -84,6 +84,7 @@ const methods = {
     getScrollX,
     getScrollY,
     getStyle,
+    getSelectedValues,
     getText,
     getValue,
     hasAnimation,
@@ -160,6 +161,7 @@ const methods = {
     setScrollY,
     setStyle,
     setStyleLock,
+    setSelectedValues,
     setText,
     setValue,
     shadow,

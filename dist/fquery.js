@@ -3464,6 +3464,17 @@
 		return node[property];
 	}
 	/**
+	* Reads selected values in document order, including disabled options.
+	* @param {ElementInput} selector The select element(s) or a query selector.
+	* @returns {string[]|undefined} The first select's values, or undefined for a missing or non-select node.
+	*/
+	function getSelectedValues$1(selector) {
+		const node = parseNode(selector);
+		if (!node || getDomProperty(node, "localName") !== "select") return;
+		const options = getDomProperty(node, "selectedOptions");
+		return Array.from(options, (option) => getDomProperty(option, "value"));
+	}
+	/**
 	* Gets the text contents of the first node.
 	* @param {ElementInput} selector The input node(s), or a query selector string.
 	* @returns {string|null|undefined} The text contents, or `undefined` if no element matches.
@@ -3561,6 +3572,23 @@
 		const nodes = parseNodes(selector);
 		const properties = parseData(property, value);
 		for (const [key, value] of Object.entries(properties)) for (const node of nodes) node[key] = value;
+	}
+	/**
+	* Selects matching options without dispatching events. An empty selection clears the control.
+	* @param {ElementInput} selector The select element(s) or a query selector.
+	* @param {Array<string|number>} values The selected values.
+	*/
+	function setSelectedValues$1(selector, values) {
+		const selected = new Set(values.map(String));
+		for (const node of parseNodes(selector)) {
+			if (getDomProperty(node, "localName") !== "select") continue;
+			const multiple = getDomProperty(node, "multiple");
+			node.selectedIndex = -1;
+			for (const option of getDomProperty(node, "options")) if (selected.has(getDomProperty(option, "value"))) {
+				option.selected = true;
+				if (!multiple) break;
+			}
+		}
 	}
 	/**
 	* Sets the text contents of each node.
@@ -4608,6 +4636,12 @@
 		return getProperty$1(this, property);
 	}
 	/**
+	* @returns {string[]|undefined} The first select's values in document order.
+	*/
+	function getSelectedValues() {
+		return getSelectedValues$1(this);
+	}
+	/**
 	* Gets the text contents of the first node.
 	* @returns {string|null|undefined} The text contents, or `undefined` if no element matches.
 	*/
@@ -4685,6 +4719,14 @@
 	*/
 	function setProperty(property, value) {
 		setProperty$1(this, property, value);
+		return this;
+	}
+	/**
+	* @param {Array<string|number>} values The selected option values.
+	* @returns {QuerySet} The QuerySet object.
+	*/
+	function setSelectedValues(values) {
+		setSelectedValues$1(this, values);
 		return this;
 	}
 	/**
@@ -7179,6 +7221,7 @@
 		getScrollX,
 		getScrollY,
 		getStyle,
+		getSelectedValues,
 		getText,
 		getValue,
 		hasAnimation,
@@ -7255,6 +7298,7 @@
 		setScrollY,
 		setStyle,
 		setStyleLock,
+		setSelectedValues,
 		setText,
 		setValue,
 		shadow,
@@ -7587,6 +7631,7 @@
 		getScrollY: getScrollY$1,
 		getSelection,
 		getStyle: getStyle$1,
+		getSelectedValues: getSelectedValues$1,
 		getText: getText$1,
 		getValue: getValue$1,
 		getWindow,
@@ -7685,6 +7730,7 @@
 		setScrollY: setScrollY$1,
 		setStyle: setStyle$1,
 		setStyleLock: setStyleLock$1,
+		setSelectedValues: setSelectedValues$1,
 		setText: setText$1,
 		setValue: setValue$1,
 		setWindow,
