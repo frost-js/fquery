@@ -4188,6 +4188,16 @@
 // src/manipulation/move.js
 /** @import { NodeInput } from '../helpers.js'; */
 	/**
+	* Preserves browser state for moves within a connected document.
+	* @param {ParentNode} parent The destination.
+	* @param {Node} node The node or fragment to insert.
+	* @param {Node|null} reference The following sibling, or null to append.
+	*/
+	function insertNode(parent, node, reference) {
+		if (getDomProperty(node, "isConnected") && getDomProperty(parent, "isConnected") && getDomProperty(node, "ownerDocument") === getDomProperty(parent, "ownerDocument") && typeof getDomProperty(parent, "moveBefore") === "function") callDomMethod(parent, "moveBefore", node, reference);
+		else callDomMethod(parent, "insertBefore", node, reference);
+	}
+	/**
 	* Inserts each other node after each node.
 	* @param {NodeInput} selector The input node(s), or a query selector string.
 	* @param {NodeInput} otherSelector The other node(s), or a query selector or HTML string.
@@ -4209,7 +4219,7 @@
 				data: true,
 				animations: true
 			});
-			for (const clone of clones) callDomMethod(parent, "insertBefore", clone, getDomProperty(node, "nextSibling"));
+			for (const clone of clones) insertNode(parent, clone, getDomProperty(node, "nextSibling"));
 		}
 	}
 	/**
@@ -4236,7 +4246,7 @@
 				data: true,
 				animations: true
 			});
-			for (const clone of clones) callDomMethod(node, "insertBefore", clone, null);
+			for (const clone of clones) insertNode(node, clone, null);
 		}
 	}
 	/**
@@ -4269,7 +4279,7 @@
 				data: true,
 				animations: true
 			});
-			for (const clone of clones) callDomMethod(parent, "insertBefore", clone, node);
+			for (const clone of clones) insertNode(parent, clone, node);
 		}
 	}
 	/**
@@ -4312,7 +4322,7 @@
 				data: true,
 				animations: true
 			});
-			for (const clone of clones) callDomMethod(node, "insertBefore", clone, getDomProperty(node, "firstChild"));
+			for (const clone of clones) insertNode(node, clone, getDomProperty(node, "firstChild"));
 		}
 	}
 	/**

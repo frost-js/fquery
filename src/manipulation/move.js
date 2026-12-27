@@ -5,6 +5,25 @@ import { parseNodes } from '../filters.js';
 import { clone } from './manipulation.js';
 
 /**
+ * Preserves browser state for moves within a connected document.
+ * @param {ParentNode} parent The destination.
+ * @param {Node} node The node or fragment to insert.
+ * @param {Node|null} reference The following sibling, or null to append.
+ */
+function insertNode(parent, node, reference) {
+    if (
+        getDomProperty(node, 'isConnected') &&
+        getDomProperty(parent, 'isConnected') &&
+        getDomProperty(node, 'ownerDocument') === getDomProperty(parent, 'ownerDocument') &&
+        typeof getDomProperty(parent, 'moveBefore') === 'function'
+    ) {
+        callDomMethod(parent, 'moveBefore', node, reference);
+    } else {
+        callDomMethod(parent, 'insertBefore', node, reference);
+    }
+}
+
+/**
  * Inserts each other node after each node.
  * @param {NodeInput} selector The input node(s), or a query selector string.
  * @param {NodeInput} otherSelector The other node(s), or a query selector or HTML string.
@@ -41,7 +60,7 @@ export function after(selector, otherSelector) {
         }
 
         for (const clone of clones) {
-            callDomMethod(parent, 'insertBefore', clone, getDomProperty(node, 'nextSibling'));
+            insertNode(parent, clone, getDomProperty(node, 'nextSibling'));
         }
     }
 }
@@ -78,7 +97,7 @@ export function append(selector, otherSelector) {
         }
 
         for (const clone of clones) {
-            callDomMethod(node, 'insertBefore', clone, null);
+            insertNode(node, clone, null);
         }
     }
 }
@@ -129,7 +148,7 @@ export function before(selector, otherSelector) {
         }
 
         for (const clone of clones) {
-            callDomMethod(parent, 'insertBefore', clone, node);
+            insertNode(parent, clone, node);
         }
     }
 }
@@ -184,7 +203,7 @@ export function prepend(selector, otherSelector) {
         }
 
         for (const clone of clones) {
-            callDomMethod(node, 'insertBefore', clone, getDomProperty(node, 'firstChild'));
+            insertNode(node, clone, getDomProperty(node, 'firstChild'));
         }
     }
 }

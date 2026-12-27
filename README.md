@@ -526,6 +526,7 @@ These prefixed helpers follow the installed FrostCore version. Consult FrostCore
 - Selector-based operations use the configured document unless an explicit context is supplied.
 - `QuerySet` getter methods generally inspect the first node; mutations generally apply to every node.
 - `queryOne()` and `findOne...()` QuerySet methods return sets containing zero or one node.
+- When moving connected nodes within one document, insertion helpers such as `append` and `before` use `moveBefore()` where supported to preserve browser state, including focus. Detached nodes, fragments and cross-document insertions still use `insertBefore()`.
 - HTML strings are recognized by query and creation-aware manipulation APIs when the trimmed string begins with `<`.
 - Custom data, registered events, queues, and animations are tracked outside the DOM and cleaned up by fQuery manipulation methods. Cloning can optionally copy data, events, and animations.
 - Event namespaces affect fQuery handler registration and removal; native event dispatch still uses the underlying event name.
