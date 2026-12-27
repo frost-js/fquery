@@ -47,12 +47,12 @@ The ESM bundle imports `@fr0st/core`. Map that dependency when loading the bundl
 <script type="importmap">
 {
     "imports": {
-        "@fr0st/core": "https://cdn.jsdelivr.net/npm/@fr0st/core@4/dist/frost-core.esm.min.js"
+        "@fr0st/core": "https://cdn.jsdelivr.net/npm/@fr0st/core@5/dist/frost-core.esm.min.js"
     }
 }
 </script>
 <script type="module">
-    import $ from 'https://cdn.jsdelivr.net/npm/@fr0st/query@5/dist/fquery.esm.min.js';
+    import $ from 'https://cdn.jsdelivr.net/npm/@fr0st/query@6/dist/fquery.esm.min.js';
 
     $('.card').addClass('is-ready');
 </script>
@@ -65,7 +65,7 @@ Load the bundle from your own copy or a CDN:
 ```html
 <script src="/path/to/dist/fquery.min.js"></script>
 <!-- or -->
-<script src="https://cdn.jsdelivr.net/npm/@fr0st/query@5/dist/fquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@fr0st/query@6/dist/fquery.min.js"></script>
 <script>
     $('.card').addClass('is-ready');
 </script>
