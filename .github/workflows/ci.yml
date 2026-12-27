@@ -19,16 +19,14 @@ jobs:
     strategy:
       matrix:
         include:
-          - node-version: 20
-            browser: chromium
-          - node-version: 22
-            browser: chromium
           - node-version: 24
             browser: chromium
           - node-version: 24
             browser: firefox
           - node-version: 24
             browser: webkit
+          - node-version: 26
+            browser: chromium
 
     steps:
       - name: Check out repository
