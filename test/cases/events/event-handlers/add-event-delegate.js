@@ -51,7 +51,9 @@ export function addEventDelegateTests(createAddEventDelegate) {
 
                     const calls = await page.evaluateHandle(() => ({ count: 0 }));
                     const args = await page.evaluateHandle(({ calls, events }) => [
-                        'div', events, 'a',
+                        'div',
+                        events,
+                        'a',
                         () => {
                             calls.count++;
                         },

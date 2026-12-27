@@ -41,7 +41,8 @@ export function addEventTests(createAddEvent) {
 
                     const calls = await page.evaluateHandle(() => ({ count: 0 }));
                     const args = await page.evaluateHandle(({ calls, events }) => [
-                        'a', events,
+                        'a',
+                        events,
                         () => {
                             calls.count++;
                         },
@@ -75,7 +76,8 @@ export function addEventTests(createAddEvent) {
 
                 const calls = await page.evaluateHandle(() => ({ count: 0 }));
                 const args = await page.evaluateHandle(({ calls, eventName }) => [
-                    'a', eventName,
+                    'a',
+                    eventName,
                     () => {
                         calls.count++;
                     },

@@ -41,7 +41,8 @@ export function addEventOnceTests(createAddEventOnce) {
 
                     const calls = await page.evaluateHandle(() => ({ count: 0 }));
                     const args = await page.evaluateHandle(({ calls, events }) => [
-                        'a', events,
+                        'a',
+                        events,
                         () => {
                             calls.count++;
                         },
