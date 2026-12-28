@@ -1,6 +1,6 @@
 {
     "name": "@fr0st/query",
-    "version": "6.0.0",
+    "version": "7.0.0",
     "private": false,
     "description": "Lightweight JavaScript library for DOM querying, traversal, manipulation, events, animation, AJAX, and browser utilities.",
     "keywords": [
@@ -55,10 +55,10 @@
         "test:ui": "playwright test --ui"
     },
     "dependencies": {
-        "@fr0st/core": "^5.0.0"
+        "@fr0st/core": "^5.0.1"
     },
     "devDependencies": {
-        "@fr0st/eslint-config": "^7.0.0",
+        "@fr0st/eslint-config": "^7.0.1",
         "@playwright/test": "^1.66.1",
         "eslint": "^10.17.0",
         "monocart-reporter": "^2.15.2",
