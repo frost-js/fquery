@@ -17,12 +17,12 @@ export const setup = async ({ page }) => {
 };
 
 /**
- * Registers shared withDescendent behavior tests.
- * @param {((args: [NodeInput, NodeFilterInput?]) => Array<string>)} withDescendent The browser callback for withDescendent.
+ * Registers shared withDescendant behavior tests.
+ * @param {((args: [NodeInput, NodeFilterInput?]) => Array<string>)} withDescendant The browser callback for withDescendant.
  */
-export function withDescendentTests(withDescendent) {
-    test('returns nodes with a descendent matching a filter', async ({ page }) => {
-        const ids = await page.evaluate(withDescendent, ['div', 'a']);
+export function withDescendantTests(withDescendant) {
+    test('returns nodes with a descendant matching a filter', async ({ page }) => {
+        const ids = await page.evaluate(withDescendant, ['div', 'a']);
 
         expect(ids).toEqual([
             'div1',
@@ -30,8 +30,8 @@ export function withDescendentTests(withDescendent) {
         ]);
     });
 
-    test('returns nodes with a descendent without a filter', async ({ page }) => {
-        const ids = await page.evaluate(withDescendent, ['div']);
+    test('returns nodes with a descendant without a filter', async ({ page }) => {
+        const ids = await page.evaluate(withDescendant, ['div']);
 
         expect(ids).toEqual([
             'div1',
@@ -49,7 +49,7 @@ export function withDescendentTests(withDescendent) {
         ]) {
             test(`works with ${name} filter`, async ({ page }) => {
                 const args = await page.evaluateHandle(createArgs);
-                const ids = await page.evaluate(withDescendent, args);
+                const ids = await page.evaluate(withDescendant, args);
 
                 expect(ids).toEqual(expected);
             });
@@ -63,7 +63,7 @@ export function withDescendentTests(withDescendent) {
 
                 return [node, node];
             });
-            const ids = await page.evaluate(withDescendent, args);
+            const ids = await page.evaluate(withDescendant, args);
 
             expect(ids).toEqual([]);
         });
@@ -74,19 +74,19 @@ export function withDescendentTests(withDescendent) {
 
                 return [node, [node]];
             });
-            const ids = await page.evaluate(withDescendent, args);
+            const ids = await page.evaluate(withDescendant, args);
 
             expect(ids).toEqual([]);
         });
 
-        test('matches a descendent when the array filter also contains the node itself', async ({ page }) => {
+        test('matches a descendant when the array filter also contains the node itself', async ({ page }) => {
             const args = await page.evaluateHandle(() => {
                 const node = document.getElementById('div1');
                 const child = document.getElementById('span1');
 
                 return [node, [node, child]];
             });
-            const ids = await page.evaluate(withDescendent, args);
+            const ids = await page.evaluate(withDescendant, args);
 
             expect(ids).toEqual([
                 'div1',

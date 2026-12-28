@@ -29,7 +29,7 @@ export function visibleTests(visible) {
         ]);
     });
 
-    test('returns descendents of visible nodes', async ({ page }) => {
+    test('returns descendants of visible nodes', async ({ page }) => {
         const ids = await page.evaluate(visible, 'span');
 
         expect(ids).toEqual([
@@ -49,7 +49,7 @@ export function visibleTests(visible) {
         ]);
     });
 
-    test('returns fixed descendents of visible nodes', async ({ page }) => {
+    test('returns fixed descendants of visible nodes', async ({ page }) => {
         await page.addStyleTag({ content: 'span { position: fixed; width: 10px; height: 10px; }' });
 
         const ids = await page.evaluate(visible, 'span');

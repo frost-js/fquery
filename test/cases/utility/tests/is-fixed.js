@@ -40,7 +40,7 @@ export function isFixedTests(isFixed) {
         expect(await page.evaluate(isFixed, 'div:not(.test)')).toBe(false);
     });
 
-    test('returns true if any node is a descendent of a fixed node', async ({ page }) => {
+    test('returns true if any node is a descendant of a fixed node', async ({ page }) => {
         expect(await page.evaluate(isFixed, 'span')).toBe(true);
     });
 }

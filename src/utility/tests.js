@@ -144,7 +144,7 @@ export function hasDataset(selector, key) {
  * @param {NodeFilterInput} [nodeFilter] The filter node(s), a query selector string or custom filter function.
  * @returns {boolean} Whether any of the nodes contains a descendant matching the filter.
  */
-export function hasDescendent(selector, nodeFilter) {
+export function hasDescendant(selector, nodeFilter) {
     nodeFilter = parseFilterContains(nodeFilter);
 
     return parseNodes(selector, {

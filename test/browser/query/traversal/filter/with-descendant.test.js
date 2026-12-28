@@ -1,14 +1,14 @@
-import { setup, withDescendentTests } from '#cases/traversal/filter/with-descendent.js';
+import { setup, withDescendantTests } from '#cases/traversal/filter/with-descendant.js';
 import { expect, test } from '#test';
 
-test.describe('QuerySet #withDescendent', () => {
+test.describe('QuerySet #withDescendant', () => {
     test.beforeEach(setup);
 
-    withDescendentTests(([nodes, ...args]) => $(nodes).withDescendent(...args).get().map((node) => node.id));
+    withDescendantTests(([nodes, ...args]) => $(nodes).withDescendant(...args).get().map((node) => node.id));
 
     test('returns an empty QuerySet for empty elements without a filter', async ({ page }) => {
         const ids = await page.evaluate(() =>
-            $('#div2, #div4').withDescendent().get().map((node) => node.id));
+            $('#div2, #div4').withDescendant().get().map((node) => node.id));
 
         expect(ids).toEqual([]);
     });
@@ -16,7 +16,7 @@ test.describe('QuerySet #withDescendent', () => {
     test('returns a new QuerySet', async ({ page }) => {
         const isNewQuerySet = await page.evaluate(() => {
             const query1 = $('div');
-            const query2 = query1.withDescendent('a');
+            const query2 = query1.withDescendant('a');
 
             return query2.constructor.name === 'QuerySet' && query1 !== query2;
         });
@@ -31,7 +31,7 @@ test.describe('QuerySet #withDescendent', () => {
                 const fragment = range.createContextualFragment('<div></div>');
                 fragment.id = 'fragment';
 
-                return $(fragment).withDescendent('div').get().map((node) => node.id);
+                return $(fragment).withDescendant('div').get().map((node) => node.id);
             });
 
             expect(ids).toEqual([
@@ -49,7 +49,7 @@ test.describe('QuerySet #withDescendent', () => {
                 shadow.appendChild(fragment);
                 shadow.id = 'shadow';
 
-                return $(shadow).withDescendent('div').get().map((node) => node.id);
+                return $(shadow).withDescendant('div').get().map((node) => node.id);
             });
 
             expect(ids).toEqual([
@@ -59,7 +59,7 @@ test.describe('QuerySet #withDescendent', () => {
 
         test('works with Document nodes', async ({ page }) => {
             const ids = await page.evaluate(() =>
-                $(document).withDescendent('div').get().map((node) => node.id));
+                $(document).withDescendant('div').get().map((node) => node.id));
 
             expect(ids).toEqual([
                 'document',
@@ -72,7 +72,7 @@ test.describe('QuerySet #withDescendent', () => {
             const ids = await page.evaluate(() => {
                 const query = $('a');
 
-                return $('div').withDescendent(query).get().map((node) => node.id);
+                return $('div').withDescendant(query).get().map((node) => node.id);
             });
 
             expect(ids).toEqual([

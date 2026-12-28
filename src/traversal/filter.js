@@ -313,7 +313,7 @@ export function withData(selector, key) {
  * @param {NodeFilterInput} [nodeFilter] The filter node(s), a query selector string or custom filter function.
  * @returns {Node[]} The filtered nodes.
  */
-export function withDescendent(selector, nodeFilter) {
+export function withDescendant(selector, nodeFilter) {
     nodeFilter = parseFilterContains(nodeFilter);
 
     return parseNodes(selector, {

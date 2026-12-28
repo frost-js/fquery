@@ -40,7 +40,7 @@ export function isHiddenTests(isHidden) {
         expect(await page.evaluate(isHidden, 'div:not(.test)')).toBe(false);
     });
 
-    test('returns true if any node is a descendent of a hidden node', async ({ page }) => {
+    test('returns true if any node is a descendant of a hidden node', async ({ page }) => {
         expect(await page.evaluate(isHidden, 'span')).toBe(true);
     });
 
@@ -56,7 +56,7 @@ export function isHiddenTests(isHidden) {
         expect(await page.evaluate(isHidden, '.test')).toBe(true);
     });
 
-    test('returns true for fixed descendents of hidden nodes', async ({ page }) => {
+    test('returns true for fixed descendants of hidden nodes', async ({ page }) => {
         await page.addStyleTag({ content: 'span { position: fixed; width: 10px; height: 10px; }' });
 
         expect(await page.evaluate(isHidden, '.test span')).toBe(true);

@@ -6003,7 +6003,7 @@
 	* @param {NodeFilterInput} [nodeFilter] The filter node(s), a query selector string or custom filter function.
 	* @returns {Node[]} The filtered nodes.
 	*/
-	function withDescendent$1(selector, nodeFilter) {
+	function withDescendant$1(selector, nodeFilter) {
 		nodeFilter = parseFilterContains(nodeFilter);
 		return parseNodes(selector, {
 			fragment: true,
@@ -6159,8 +6159,8 @@
 	* @param {NodeFilterInput} [nodeFilter] The filter node(s), a query selector string or custom filter function.
 	* @returns {QuerySet} The QuerySet object.
 	*/
-	function withDescendent(nodeFilter) {
-		return new QuerySet(withDescendent$1(this, nodeFilter));
+	function withDescendant(nodeFilter) {
+		return new QuerySet(withDescendant$1(this, nodeFilter));
 	}
 	/**
 	* Returns all nodes with a specified property.
@@ -6780,7 +6780,7 @@
 	* @param {NodeFilterInput} [nodeFilter] The filter node(s), a query selector string or custom filter function.
 	* @returns {boolean} Whether any of the nodes contains a descendant matching the filter.
 	*/
-	function hasDescendent$1(selector, nodeFilter) {
+	function hasDescendant$1(selector, nodeFilter) {
 		nodeFilter = parseFilterContains(nodeFilter);
 		return parseNodes(selector, {
 			fragment: true,
@@ -6991,8 +6991,8 @@
 	* @param {NodeFilterInput} [nodeFilter] The filter node(s), a query selector string or custom filter function.
 	* @returns {boolean} Whether any of the nodes contains a descendant matching the filter.
 	*/
-	function hasDescendent(nodeFilter) {
-		return hasDescendent$1(this, nodeFilter);
+	function hasDescendant(nodeFilter) {
+		return hasDescendant$1(this, nodeFilter);
 	}
 	/**
 	* Checks whether any of the nodes has a DocumentFragment.
@@ -7243,7 +7243,7 @@
 		hasCssTransition,
 		hasData,
 		hasDataset,
-		hasDescendent,
+		hasDescendant,
 		hasFragment,
 		hasProperty,
 		hasShadow,
@@ -7336,7 +7336,7 @@
 		withCssAnimation,
 		withCssTransition,
 		withData,
-		withDescendent,
+		withDescendant,
 		withProperty,
 		wrap,
 		wrapAll,
@@ -7654,7 +7654,7 @@
 		hasClass: hasClass$1,
 		hasData: hasData$1,
 		hasDataset: hasDataset$1,
-		hasDescendent: hasDescendent$1,
+		hasDescendant: hasDescendant$1,
 		hasFragment: hasFragment$1,
 		hasProperty: hasProperty$1,
 		hasShadow: hasShadow$1,
@@ -7771,7 +7771,7 @@
 		withChildren: withChildren$1,
 		withClass: withClass$1,
 		withData: withData$1,
-		withDescendent: withDescendent$1,
+		withDescendant: withDescendant$1,
 		withProperty: withProperty$1,
 		wrap: wrap$1,
 		wrapAll: wrapAll$1,

@@ -40,7 +40,7 @@ export function isVisibleTests(isVisible) {
         expect(await page.evaluate(isVisible, '.test')).toBe(false);
     });
 
-    test('returns true if any node is a descendent of a visible node', async ({ page }) => {
+    test('returns true if any node is a descendant of a visible node', async ({ page }) => {
         expect(await page.evaluate(isVisible, 'span')).toBe(true);
     });
 
@@ -56,7 +56,7 @@ export function isVisibleTests(isVisible) {
         expect(await page.evaluate(isVisible, '.test')).toBe(false);
     });
 
-    test('returns false for fixed descendents of hidden nodes', async ({ page }) => {
+    test('returns false for fixed descendants of hidden nodes', async ({ page }) => {
         await page.addStyleTag({ content: 'span { position: fixed; width: 10px; height: 10px; }' });
 
         expect(await page.evaluate(isVisible, '.test span')).toBe(false);

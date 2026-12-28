@@ -29,7 +29,7 @@ export function hiddenTests(hidden) {
         ]);
     });
 
-    test('returns descendents of hidden nodes', async ({ page }) => {
+    test('returns descendants of hidden nodes', async ({ page }) => {
         const ids = await page.evaluate(hidden, 'span');
 
         expect(ids).toEqual([
@@ -49,7 +49,7 @@ export function hiddenTests(hidden) {
         ]);
     });
 
-    test('returns fixed descendents of hidden nodes', async ({ page }) => {
+    test('returns fixed descendants of hidden nodes', async ({ page }) => {
         await page.addStyleTag({ content: 'span { position: fixed; width: 10px; height: 10px; }' });
 
         const ids = await page.evaluate(hidden, 'span');

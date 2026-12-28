@@ -1,7 +1,7 @@
 /** @import { NodeFilterInput } from '../../filters.js'; */
 /** @import { NodeInput } from '../../helpers.js'; */
 
-import { connected as _connected, equal as _equal, filter as _filter, filterOne as _filterOne, fixed as _fixed, hidden as _hidden, not as _not, notOne as _notOne, same as _same, visible as _visible, withAnimation as _withAnimation, withAttribute as _withAttribute, withChildren as _withChildren, withClass as _withClass, withCssAnimation as _withCssAnimation, withCssTransition as _withCssTransition, withData as _withData, withDescendent as _withDescendent, withProperty as _withProperty } from '../../traversal/filter.js';
+import { connected as _connected, equal as _equal, filter as _filter, filterOne as _filterOne, fixed as _fixed, hidden as _hidden, not as _not, notOne as _notOne, same as _same, visible as _visible, withAnimation as _withAnimation, withAttribute as _withAttribute, withChildren as _withChildren, withClass as _withClass, withCssAnimation as _withCssAnimation, withCssTransition as _withCssTransition, withData as _withData, withDescendant as _withDescendant, withProperty as _withProperty } from '../../traversal/filter.js';
 import QuerySet from '../query-set-core.js';
 
 /**
@@ -158,8 +158,8 @@ export function withData(key) {
  * @param {NodeFilterInput} [nodeFilter] The filter node(s), a query selector string or custom filter function.
  * @returns {QuerySet} The QuerySet object.
  */
-export function withDescendent(nodeFilter) {
-    return new QuerySet(_withDescendent(this, nodeFilter));
+export function withDescendant(nodeFilter) {
+    return new QuerySet(_withDescendant(this, nodeFilter));
 }
 
 /**

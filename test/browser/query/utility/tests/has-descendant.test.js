@@ -1,10 +1,10 @@
-import { hasDescendentTests, setup } from '#cases/utility/tests/has-descendent.js';
+import { hasDescendantTests, setup } from '#cases/utility/tests/has-descendant.js';
 import { expect, test } from '#test';
 
-test.describe('QuerySet #hasDescendent', () => {
+test.describe('QuerySet #hasDescendant', () => {
     test.beforeEach(setup);
 
-    hasDescendentTests(([nodes, ...args]) => $(nodes).hasDescendent(...args));
+    hasDescendantTests(([nodes, ...args]) => $(nodes).hasDescendant(...args));
 
     test.describe('node inputs', () => {
         test('works with DocumentFragment nodes', async ({ page }) => {
@@ -13,7 +13,7 @@ test.describe('QuerySet #hasDescendent', () => {
                 const fragment = range.createContextualFragment(
                     '<div></div>',
                 );
-                return $(fragment).hasDescendent('div');
+                return $(fragment).hasDescendant('div');
             })).toBe(true);
         });
 
@@ -26,13 +26,13 @@ test.describe('QuerySet #hasDescendent', () => {
                     '<div></div>',
                 );
                 shadow.appendChild(fragment);
-                return $(shadow).hasDescendent('div');
+                return $(shadow).hasDescendant('div');
             })).toBe(true);
         });
 
         test('works with Document nodes', async ({ page }) => {
             expect(await page.evaluate(() =>
-                $(document).hasDescendent('div'))).toBe(true);
+                $(document).hasDescendant('div'))).toBe(true);
         });
     });
 
@@ -40,7 +40,7 @@ test.describe('QuerySet #hasDescendent', () => {
         test('works with QuerySet filter', async ({ page }) => {
             expect(await page.evaluate(() => {
                 const query = $('a');
-                return $('div').hasDescendent(query);
+                return $('div').hasDescendant(query);
             })).toBe(true);
         });
     });

@@ -2,7 +2,7 @@
 /** @import { NodeInput } from '../../helpers.js'; */
 /** @import QuerySet from '../query-set.js'; */
 
-import { hasAnimation as _hasAnimation, hasAttribute as _hasAttribute, hasChildren as _hasChildren, hasClass as _hasClass, hasCssAnimation as _hasCssAnimation, hasCssTransition as _hasCssTransition, hasData as _hasData, hasDataset as _hasDataset, hasDescendent as _hasDescendent, hasFragment as _hasFragment, hasProperty as _hasProperty, hasShadow as _hasShadow, is as _is, isConnected as _isConnected, isEqual as _isEqual, isFixed as _isFixed, isHidden as _isHidden, isSame as _isSame, isVisible as _isVisible } from '../../utility/tests.js';
+import { hasAnimation as _hasAnimation, hasAttribute as _hasAttribute, hasChildren as _hasChildren, hasClass as _hasClass, hasCssAnimation as _hasCssAnimation, hasCssTransition as _hasCssTransition, hasData as _hasData, hasDataset as _hasDataset, hasDescendant as _hasDescendant, hasFragment as _hasFragment, hasProperty as _hasProperty, hasShadow as _hasShadow, is as _is, isConnected as _isConnected, isEqual as _isEqual, isFixed as _isFixed, isHidden as _isHidden, isSame as _isSame, isVisible as _isVisible } from '../../utility/tests.js';
 
 /**
  * Checks whether any of the nodes has an animation.
@@ -77,8 +77,8 @@ export function hasDataset(key) {
  * @param {NodeFilterInput} [nodeFilter] The filter node(s), a query selector string or custom filter function.
  * @returns {boolean} Whether any of the nodes contains a descendant matching the filter.
  */
-export function hasDescendent(nodeFilter) {
-    return _hasDescendent(this, nodeFilter);
+export function hasDescendant(nodeFilter) {
+    return _hasDescendant(this, nodeFilter);
 }
 
 /**

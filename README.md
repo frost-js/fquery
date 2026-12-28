@@ -230,7 +230,7 @@ Filtering methods return matching nodes; their `is...` and `has...` counterparts
 - `withData(key?)` / `hasData(key?)`: fQuery custom data.
 - `hasDataset(key)`: dataset presence.
 - `$.containsNode(parent, node)` includes the parent itself and returns false for missing nodes.
-- `withDescendent(nodeFilter?)` / `hasDescendent(nodeFilter?)`: matching descendants, excluding the node itself. Omitting the filter checks for any descendant element.
+- `withDescendant(nodeFilter?)` / `hasDescendant(nodeFilter?)`: matching descendants, excluding the node itself. Omitting the filter checks for any descendant element.
 - `withProperty(property)` / `hasProperty(property)`: own-property presence.
 - `hasFragment()` / `hasShadow()`: fragment or shadow-root presence.
 

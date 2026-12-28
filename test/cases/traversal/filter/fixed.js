@@ -29,7 +29,7 @@ export function fixedTests(fixed) {
         ]);
     });
 
-    test('returns descendents of fixed nodes', async ({ page }) => {
+    test('returns descendants of fixed nodes', async ({ page }) => {
         const ids = await page.evaluate(fixed, 'span');
 
         expect(ids).toEqual([

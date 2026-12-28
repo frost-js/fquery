@@ -29,24 +29,24 @@ export const setup = async ({ page }) => {
 };
 
 /**
- * Registers shared hasDescendent behavior tests.
- * @param {((args: [NodeInput, NodeFilterInput?]) => boolean)} hasDescendent The browser callback for hasDescendent.
+ * Registers shared hasDescendant behavior tests.
+ * @param {((args: [NodeInput, NodeFilterInput?]) => boolean)} hasDescendant The browser callback for hasDescendant.
  */
-export function hasDescendentTests(hasDescendent) {
-    test('returns true if any node has a descendent matching a filter', async ({ page }) => {
-        expect(await page.evaluate(hasDescendent, ['div', 'a'])).toBe(true);
+export function hasDescendantTests(hasDescendant) {
+    test('returns true if any node has a descendant matching a filter', async ({ page }) => {
+        expect(await page.evaluate(hasDescendant, ['div', 'a'])).toBe(true);
     });
 
-    test('returns true if any node has a descendent without a filter', async ({ page }) => {
-        expect(await page.evaluate(hasDescendent, ['div'])).toBe(true);
+    test('returns true if any node has a descendant without a filter', async ({ page }) => {
+        expect(await page.evaluate(hasDescendant, ['div'])).toBe(true);
     });
 
-    test('returns false if no nodes have a descendent matching a filter', async ({ page }) => {
-        expect(await page.evaluate(hasDescendent, ['div:not(.test)', 'a'])).toBe(false);
+    test('returns false if no nodes have a descendant matching a filter', async ({ page }) => {
+        expect(await page.evaluate(hasDescendant, ['div:not(.test)', 'a'])).toBe(false);
     });
 
-    test('returns false if no nodes have a descendent without a filter', async ({ page }) => {
-        expect(await page.evaluate(hasDescendent, ['div:not(.test)'])).toBe(false);
+    test('returns false if no nodes have a descendant without a filter', async ({ page }) => {
+        expect(await page.evaluate(hasDescendant, ['div:not(.test)'])).toBe(false);
     });
 
     test.describe('filter inputs', () => {
@@ -60,7 +60,7 @@ export function hasDescendentTests(hasDescendent) {
             test(`works with ${name} filter`, async ({ page }) => {
                 const args = await page.evaluateHandle(createArgs);
 
-                expect(await page.evaluate(hasDescendent, args)).toBe(true);
+                expect(await page.evaluate(hasDescendant, args)).toBe(true);
             });
         }
     });
@@ -73,7 +73,7 @@ export function hasDescendentTests(hasDescendent) {
                 return [node, node];
             });
 
-            expect(await page.evaluate(hasDescendent, args)).toBe(false);
+            expect(await page.evaluate(hasDescendant, args)).toBe(false);
         });
 
         test('does not match the node itself with an array filter', async ({ page }) => {
@@ -83,10 +83,10 @@ export function hasDescendentTests(hasDescendent) {
                 return [node, [node]];
             });
 
-            expect(await page.evaluate(hasDescendent, args)).toBe(false);
+            expect(await page.evaluate(hasDescendant, args)).toBe(false);
         });
 
-        test('matches a descendent when the array filter also contains the node itself', async ({ page }) => {
+        test('matches a descendant when the array filter also contains the node itself', async ({ page }) => {
             const args = await page.evaluateHandle(() => {
                 const node = document.getElementById('div1');
                 const child = document.getElementById('span1');
@@ -94,7 +94,7 @@ export function hasDescendentTests(hasDescendent) {
                 return [node, [node, child]];
             });
 
-            expect(await page.evaluate(hasDescendent, args)).toBe(true);
+            expect(await page.evaluate(hasDescendant, args)).toBe(true);
         });
     });
 }
