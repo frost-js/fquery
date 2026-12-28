@@ -534,32 +534,16 @@ These prefixed helpers follow the installed FrostCore version. Consult FrostCore
 - `queryOne()` and `findOne...()` QuerySet methods return sets containing zero or one node.
 - When moving connected nodes within one document, insertion helpers such as `append` and `before` use `moveBefore()` where supported to preserve browser state, including focus. Detached nodes, fragments and cross-document insertions still use `insertBefore()`.
 - HTML strings are recognized by query and creation-aware manipulation APIs when the trimmed string begins with `<`.
-- Custom data, registered events, queues, and animations are tracked outside the DOM and cleaned up by fQuery manipulation methods. Cloning can optionally copy data, events, and animations.
+- `remove()` clears custom data, registered events and queues and stops animations. Use `detach()` to keep them. Cloning can optionally copy data, events, and animations.
 - Event namespaces affect fQuery handler registration and removal; native event dispatch still uses the underlying event name.
-- Ajax uses `XMLHttpRequest`, not `fetch`.
+- Ajax requests use `XMLHttpRequest`.
 - fQuery requires a browser DOM or a compatible DOM implementation.
 
 ## Development
 
-Install dependencies with `npm ci`, then install Playwright browsers with `npx playwright install --with-deps`.
+From a source checkout, run `npm ci` and `npm run build`, then open [the demo](./demo/index.html) in your browser. The task board saves changes in local storage when available. The demo loads Frost UI styles from jsDelivr.
 
-```bash
-npm test
-npm run lint
-npm run build
-```
-
-`npm test` rebuilds the bundles, then runs the Playwright suite in Chromium, Firefox, and WebKit. `npm run test:browser` runs the suite against the existing bundles, so rebuild after changing source files.
-
-After building, `npm run test:coverage` runs Chromium tests and writes coverage reports to `coverage/`.
-
-The test server uses port `3004` by default. Set `PORT` to use a different port.
-
-`npm run test:headed` and `npm run test:ui` also use the existing bundles and open headed browsers or the Playwright UI.
-
-After building, open [`demo/index.html`](./demo/index.html) in your browser. Drag a task between columns or open it to change its status with the keyboard. Search titles and notes, filter by priority or clear the sample tasks to start your own board.
-
-The demo uses the local fQuery build and loads Frost UI styles from jsDelivr. Tasks are saved in browser local storage when available. There is no backend or cross-device sync.
+See [Contributing](./CONTRIBUTING.md) for linting and test instructions.
 
 ## License
 
