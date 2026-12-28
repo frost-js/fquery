@@ -17,7 +17,7 @@ import { getCookie, removeCookie, setCookie } from './cookie/cookie.js';
 import { mouseDragFactory } from './events/event-factory.js';
 import { addEvent, addEventDelegate, addEventDelegateOnce, addEventOnce, cloneEvents, removeEvent, removeEventDelegate, triggerEvent, triggerOne } from './events/event-handlers.js';
 import { blur, click, focus, ready } from './events/events.js';
-import { noConflict } from './globals.js';
+import { noConflict, registerGlobals } from './globals.js';
 import { debounce } from './helpers.js';
 import { attachShadow, create, createComment, createFragment, createRange, createText } from './manipulation/create.js';
 import { clone, detach, empty, remove, replaceAll, replaceWith } from './manipulation/manipulation.js';
@@ -188,6 +188,7 @@ Object.assign(query, {
     queue,
     ready,
     rect,
+    registerGlobals,
     remove,
     removeAttribute,
     removeClass,

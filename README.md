@@ -31,13 +31,15 @@ Try the [task board](./demo/index.html) to see how fQuery handles live search, d
 npm i @fr0st/query
 ```
 
-fQuery's package entry point is ESM-only. In a browser environment, importing the default query function initializes the current `window` and `document` and assigns `window.$`.
+fQuery's package entry point is ESM-only. In a browser, the default export uses the current window and document. Importing it leaves `window.$` and `window.fQuery` untouched.
 
 ```js
 import $ from '@fr0st/query';
 
 $('.card').addClass('is-ready');
 ```
+
+If a separate script expects global aliases, call `$.registerGlobals()` before loading that script. This assigns `window.$` and sets `window.fQuery` if absent. Calling `$.noConflict()` restores the previous `$` while leaving `window.fQuery` available.
 
 ### Browser (ESM)
 
@@ -82,14 +84,14 @@ Import JavaScript from the package root for the public API. It resolves to the p
 
 ### Node and DOM implementations
 
-Outside a browser, the default export is an initializer. Pass it a `Window`, such as one created by JSDOM:
+Outside a browser, the default export is an initializer. It configures the supplied window and document without adding globals. For example, with JSDOM:
 
 ```js
 import { JSDOM } from 'jsdom';
-import register from '@fr0st/query';
+import initialize from '@fr0st/query';
 
 const { window } = new JSDOM('<main><p class="message">Hello</p></main>');
-const $ = register(window);
+const $ = initialize(window);
 
 $('.message').setText('Hello from fQuery');
 ```
@@ -504,16 +506,17 @@ The [task editor](./demo/assets/demo.js) uses `serializeArray()` to read the tit
 
 Forms include associated controls outside their DOM subtree. Disabled controls, disabled options, non-submitting controls, and controls inside `datalist` are excluded. `serializeArray()` preserves repeated names and original line endings; `serialize()` normalizes line endings in names and values to CRLF before encoding. Use `FormData` for file uploads.
 
-Additional static utilities are:
+### Additional static utilities
 
-- `$.debounce(callback)` to allow one callback execution per microtask;
-- `$.exec(command, value?)` to call `document.execCommand()`;
-- `$.ready(callback)` to run after DOM readiness; and
-- `$.noConflict()` to restore the previous global `$`.
+- `$.debounce(callback)` allows one callback execution per microtask.
+- `$.exec(command, value?)` calls `document.execCommand()`.
+- `$.ready(callback)` runs the callback after DOM readiness.
+- `$.registerGlobals()` exposes fQuery to other scripts.
+- `$.noConflict()` restores the previous global `$` if fQuery still owns it.
 
 ## Configuration and FrostCore
 
-The active DOM environment can be inspected with `$.getWindow()` and `$.getContext()`, or changed with `$.setWindow(window)` and `$.setContext(document)`. Registering fQuery configures both automatically.
+The active DOM environment can be inspected with `$.getWindow()` and `$.getContext()`, or changed with `$.setWindow(window)` and `$.setContext(document)`. Initialization configures both automatically.
 
 Every export from [`@fr0st/core`](https://www.npmjs.com/package/@fr0st/core) is exposed with an underscore prefix:
 

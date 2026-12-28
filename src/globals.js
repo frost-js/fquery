@@ -1,34 +1,32 @@
-import { getWindow, setContext, setWindow } from './config.js';
+import { getWindow } from './config.js';
+import { query } from './query/query.js';
 
-let _$;
-let fQuery;
+let previousDollar;
+let registeredWindow;
 
 /**
- * Resets the global $ variable.
+ * Restores the previous $ if fQuery still owns it.
  */
 export function noConflict() {
-    const window = getWindow();
-
-    if (fQuery && window.$ === fQuery) {
-        window.$ = _$;
+    if (registeredWindow?.$ === query) {
+        registeredWindow.$ = previousDollar;
     }
+    registeredWindow = null;
+    previousDollar = undefined;
 }
 
 /**
- * Registers the global variables.
- * @param {Window} window The window.
- * @param {Document} [document] The document.
- * @param {Function} query The fQuery function.
- * @returns {Function} The fQuery function.
+ * Installs the browser aliases, preserving an existing fQuery namespace.
  */
-export function registerGlobals(window, document, query) {
-    fQuery = query;
+export function registerGlobals() {
+    const window = getWindow();
 
-    setWindow(window);
-    setContext(document || window.document);
-
-    _$ = window.$;
-    window.$ = fQuery;
-
-    return fQuery;
+    if (!('fQuery' in window)) {
+        window.fQuery = query;
+    }
+    if (window.$ !== query) {
+        registeredWindow = window;
+        previousDollar = window.$;
+        window.$ = query;
+    }
 }

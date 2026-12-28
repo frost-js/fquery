@@ -4215,294 +4215,6 @@
 		else getWindow().addEventListener("DOMContentLoaded", callback, { once: true });
 	}
 
-// src/globals.js
-	var _$;
-	var fQuery;
-	/**
-	* Resets the global $ variable.
-	*/
-	function noConflict() {
-		const window = getWindow();
-		if (fQuery && window.$ === fQuery) window.$ = _$;
-	}
-	/**
-	* Registers the global variables.
-	* @param {Window} window The window.
-	* @param {Document} [document] The document.
-	* @param {Function} query The fQuery function.
-	* @returns {Function} The fQuery function.
-	*/
-	function registerGlobals(window, document, query) {
-		fQuery = query;
-		setWindow(window);
-		setContext(document || window.document);
-		_$ = window.$;
-		window.$ = fQuery;
-		return fQuery;
-	}
-
-// src/manipulation/move.js
-/** @import { NodeInput } from '../helpers.js'; */
-	/**
-	* Preserves browser state for moves within a connected document.
-	* @param {ParentNode} parent The destination.
-	* @param {Node} node The node or fragment to insert.
-	* @param {Node|null} reference The following sibling, or null to append.
-	*/
-	function insertNode(parent, node, reference) {
-		if (node === reference || getDomProperty(node, "parentNode") === parent && getDomProperty(node, "nextSibling") === reference) return;
-		if (getDomProperty(node, "isConnected") && getDomProperty(parent, "isConnected") && getDomProperty(node, "ownerDocument") === getDomProperty(parent, "ownerDocument") && typeof getDomProperty(parent, "moveBefore") === "function") callDomMethod(parent, "moveBefore", node, reference);
-		else callDomMethod(parent, "insertBefore", node, reference);
-	}
-	/**
-	* Inserts each other node after each node.
-	* @param {NodeInput} selector The input node(s), or a query selector string.
-	* @param {NodeInput} otherSelector The other node(s), or a query selector or HTML string.
-	*/
-	function after$1(selector, otherSelector) {
-		const nodes = parseNodes(selector, { node: true }).filter((node) => getDomProperty(node, "parentNode"));
-		const others = parseNodes(otherSelector, {
-			node: true,
-			fragment: true,
-			html: true
-		}).reverse();
-		for (const [i, node] of nodes.entries()) {
-			const parent = getDomProperty(node, "parentNode");
-			if (!parent) continue;
-			let clones;
-			if (i === nodes.length - 1) clones = others;
-			else clones = clone$1(others, {
-				events: true,
-				data: true,
-				animations: true
-			});
-			for (const clone of clones) insertNode(parent, clone, getDomProperty(node, "nextSibling"));
-		}
-	}
-	/**
-	* Appends each other node to each node.
-	* @param {NodeInput} selector The input node(s), or a query selector string.
-	* @param {NodeInput} otherSelector The other node(s), or a query selector or HTML string.
-	*/
-	function append$1(selector, otherSelector) {
-		const nodes = parseNodes(selector, {
-			fragment: true,
-			shadow: true,
-			document: true
-		});
-		const others = parseNodes(otherSelector, {
-			node: true,
-			fragment: true,
-			html: true
-		});
-		for (const [i, node] of nodes.entries()) {
-			let clones;
-			if (i === nodes.length - 1) clones = others;
-			else clones = clone$1(others, {
-				events: true,
-				data: true,
-				animations: true
-			});
-			for (const clone of clones) insertNode(node, clone, null);
-		}
-	}
-	/**
-	* Appends each node to each other node.
-	* @param {NodeInput} selector The input node(s), or a query selector or HTML string.
-	* @param {NodeInput} otherSelector The other node(s), or a query selector string.
-	*/
-	function appendTo$1(selector, otherSelector) {
-		append$1(otherSelector, selector);
-	}
-	/**
-	* Inserts each other node before each node.
-	* @param {NodeInput} selector The input node(s), or a query selector string.
-	* @param {NodeInput} otherSelector The other node(s), or a query selector or HTML string.
-	*/
-	function before$1(selector, otherSelector) {
-		const nodes = parseNodes(selector, { node: true }).filter((node) => getDomProperty(node, "parentNode"));
-		const others = parseNodes(otherSelector, {
-			node: true,
-			fragment: true,
-			html: true
-		});
-		for (const [i, node] of nodes.entries()) {
-			const parent = getDomProperty(node, "parentNode");
-			if (!parent) continue;
-			let clones;
-			if (i === nodes.length - 1) clones = others;
-			else clones = clone$1(others, {
-				events: true,
-				data: true,
-				animations: true
-			});
-			for (const clone of clones) insertNode(parent, clone, node);
-		}
-	}
-	/**
-	* Inserts each node after each other node.
-	* @param {NodeInput} selector The input node(s), or a query selector or HTML string.
-	* @param {NodeInput} otherSelector The other node(s), or a query selector string.
-	*/
-	function insertAfter$1(selector, otherSelector) {
-		after$1(otherSelector, selector);
-	}
-	/**
-	* Inserts each node before each other node.
-	* @param {NodeInput} selector The input node(s), or a query selector or HTML string.
-	* @param {NodeInput} otherSelector The other node(s), or a query selector string.
-	*/
-	function insertBefore$1(selector, otherSelector) {
-		before$1(otherSelector, selector);
-	}
-	/**
-	* Prepends each other node to each node.
-	* @param {NodeInput} selector The input node(s), or a query selector string.
-	* @param {NodeInput} otherSelector The other node(s), or a query selector or HTML string.
-	*/
-	function prepend$1(selector, otherSelector) {
-		const nodes = parseNodes(selector, {
-			fragment: true,
-			shadow: true,
-			document: true
-		});
-		const others = parseNodes(otherSelector, {
-			node: true,
-			fragment: true,
-			html: true
-		}).reverse();
-		for (const [i, node] of nodes.entries()) {
-			let clones;
-			if (i === nodes.length - 1) clones = others;
-			else clones = clone$1(others, {
-				events: true,
-				data: true,
-				animations: true
-			});
-			for (const clone of clones) insertNode(node, clone, getDomProperty(node, "firstChild"));
-		}
-	}
-	/**
-	* Prepends each node to each other node.
-	* @param {NodeInput} selector The input node(s), or a query selector or HTML string.
-	* @param {NodeInput} otherSelector The other node(s), or a query selector string.
-	*/
-	function prependTo$1(selector, otherSelector) {
-		prepend$1(otherSelector, selector);
-	}
-
-// src/manipulation/wrap.js
-/** @import { NodeFilterInput } from '../filters.js'; */
-	/** @import { NodeInput } from '../helpers.js'; */
-	/**
-	* Unwraps each node.
-	* @param {NodeInput} selector The input node(s), or a query selector string.
-	* @param {NodeFilterInput} [nodeFilter] The filter node(s), a query selector string or custom filter function.
-	*/
-	function unwrap$1(selector, nodeFilter) {
-		const nodes = parseNodes(selector, { node: true });
-		nodeFilter = parseFilter(nodeFilter);
-		const parents = [];
-		for (const node of nodes) {
-			const parent = getDomProperty(node, "parentNode");
-			if (!parent || !getDomProperty(parent, "parentNode")) continue;
-			if (parents.includes(parent)) continue;
-			if (!nodeFilter(parent)) continue;
-			parents.push(parent);
-		}
-		for (const parent of parents) {
-			const outerParent = getDomProperty(parent, "parentNode");
-			if (!outerParent) continue;
-			const children = merge([], getDomProperty(parent, "childNodes"));
-			for (const child of children) callDomMethod(outerParent, "insertBefore", child, parent);
-		}
-		remove$1(parents);
-	}
-	/**
-	* Wraps each nodes with other nodes.
-	* @param {NodeInput} selector The input node(s), or a query selector string.
-	* @param {NodeInput} otherSelector The other node(s), or a query selector or HTML string.
-	*/
-	function wrap$1(selector, otherSelector) {
-		const nodes = parseNodes(selector, { node: true });
-		const others = parseNodes(otherSelector, {
-			fragment: true,
-			html: true
-		});
-		for (const node of nodes) {
-			const parent = getDomProperty(node, "parentNode");
-			if (!parent) continue;
-			const clones = clone$1(others, {
-				events: true,
-				data: true,
-				animations: true
-			});
-			const firstClone = clones[0];
-			const firstCloneNode = isFragment(firstClone) ? getDomProperty(firstClone, "firstElementChild") : firstClone;
-			if (!firstCloneNode) continue;
-			const deepest = getWrapTarget(firstCloneNode);
-			for (const clone of clones) callDomMethod(parent, "insertBefore", clone, node);
-			callDomMethod(deepest, "insertBefore", node, null);
-		}
-	}
-	/**
-	* Wraps all nodes with other nodes.
-	* @param {NodeInput} selector The input node(s), or a query selector string.
-	* @param {NodeInput} otherSelector The other node(s), or a query selector or HTML string.
-	*/
-	function wrapAll$1(selector, otherSelector) {
-		const nodes = parseNodes(selector, { node: true });
-		const others = parseNodes(otherSelector, {
-			fragment: true,
-			html: true
-		});
-		const clones = clone$1(others, {
-			events: true,
-			data: true,
-			animations: true
-		});
-		const firstNode = nodes[0];
-		if (!firstNode) return;
-		const parent = getDomProperty(firstNode, "parentNode");
-		if (!parent) return;
-		const firstClone = clones[0];
-		const firstCloneNode = isFragment(firstClone) ? getDomProperty(firstClone, "firstElementChild") : firstClone;
-		if (!firstCloneNode) return;
-		const deepest = getWrapTarget(firstCloneNode);
-		for (const clone of clones) callDomMethod(parent, "insertBefore", clone, firstNode);
-		for (const node of nodes) callDomMethod(deepest, "insertBefore", node, null);
-	}
-	/**
-	* Wraps the contents of each node with other nodes.
-	* @param {NodeInput} selector The input node(s), or a query selector string.
-	* @param {NodeInput} otherSelector The other node(s), or a query selector or HTML string.
-	*/
-	function wrapInner$1(selector, otherSelector) {
-		const nodes = parseNodes(selector, {
-			node: true,
-			fragment: true,
-			shadow: true
-		});
-		const others = parseNodes(otherSelector, {
-			fragment: true,
-			html: true
-		});
-		for (const node of nodes) {
-			const children = merge([], getDomProperty(node, "childNodes"));
-			const clones = clone$1(others, {
-				events: true,
-				data: true,
-				animations: true
-			});
-			const firstClone = clones[0];
-			const firstCloneNode = isFragment(firstClone) ? getDomProperty(firstClone, "firstElementChild") : firstClone;
-			if (!firstCloneNode) continue;
-			const deepest = getWrapTarget(firstCloneNode);
-			for (const clone of clones) callDomMethod(node, "insertBefore", clone, null);
-			for (const child of children) callDomMethod(deepest, "insertBefore", child, null);
-		}
-	}
-
 // src/query/animation/animate.js
 /** @import { AnimationCallback } from '../../animation/animation.js'; */
 	/** @import QuerySet from '../query-set.js'; */
@@ -5294,6 +5006,156 @@
 		return this;
 	}
 
+// src/manipulation/move.js
+/** @import { NodeInput } from '../helpers.js'; */
+	/**
+	* Preserves browser state for moves within a connected document.
+	* @param {ParentNode} parent The destination.
+	* @param {Node} node The node or fragment to insert.
+	* @param {Node|null} reference The following sibling, or null to append.
+	*/
+	function insertNode(parent, node, reference) {
+		if (node === reference || getDomProperty(node, "parentNode") === parent && getDomProperty(node, "nextSibling") === reference) return;
+		if (getDomProperty(node, "isConnected") && getDomProperty(parent, "isConnected") && getDomProperty(node, "ownerDocument") === getDomProperty(parent, "ownerDocument") && typeof getDomProperty(parent, "moveBefore") === "function") callDomMethod(parent, "moveBefore", node, reference);
+		else callDomMethod(parent, "insertBefore", node, reference);
+	}
+	/**
+	* Inserts each other node after each node.
+	* @param {NodeInput} selector The input node(s), or a query selector string.
+	* @param {NodeInput} otherSelector The other node(s), or a query selector or HTML string.
+	*/
+	function after$1(selector, otherSelector) {
+		const nodes = parseNodes(selector, { node: true }).filter((node) => getDomProperty(node, "parentNode"));
+		const others = parseNodes(otherSelector, {
+			node: true,
+			fragment: true,
+			html: true
+		}).reverse();
+		for (const [i, node] of nodes.entries()) {
+			const parent = getDomProperty(node, "parentNode");
+			if (!parent) continue;
+			let clones;
+			if (i === nodes.length - 1) clones = others;
+			else clones = clone$1(others, {
+				events: true,
+				data: true,
+				animations: true
+			});
+			for (const clone of clones) insertNode(parent, clone, getDomProperty(node, "nextSibling"));
+		}
+	}
+	/**
+	* Appends each other node to each node.
+	* @param {NodeInput} selector The input node(s), or a query selector string.
+	* @param {NodeInput} otherSelector The other node(s), or a query selector or HTML string.
+	*/
+	function append$1(selector, otherSelector) {
+		const nodes = parseNodes(selector, {
+			fragment: true,
+			shadow: true,
+			document: true
+		});
+		const others = parseNodes(otherSelector, {
+			node: true,
+			fragment: true,
+			html: true
+		});
+		for (const [i, node] of nodes.entries()) {
+			let clones;
+			if (i === nodes.length - 1) clones = others;
+			else clones = clone$1(others, {
+				events: true,
+				data: true,
+				animations: true
+			});
+			for (const clone of clones) insertNode(node, clone, null);
+		}
+	}
+	/**
+	* Appends each node to each other node.
+	* @param {NodeInput} selector The input node(s), or a query selector or HTML string.
+	* @param {NodeInput} otherSelector The other node(s), or a query selector string.
+	*/
+	function appendTo$1(selector, otherSelector) {
+		append$1(otherSelector, selector);
+	}
+	/**
+	* Inserts each other node before each node.
+	* @param {NodeInput} selector The input node(s), or a query selector string.
+	* @param {NodeInput} otherSelector The other node(s), or a query selector or HTML string.
+	*/
+	function before$1(selector, otherSelector) {
+		const nodes = parseNodes(selector, { node: true }).filter((node) => getDomProperty(node, "parentNode"));
+		const others = parseNodes(otherSelector, {
+			node: true,
+			fragment: true,
+			html: true
+		});
+		for (const [i, node] of nodes.entries()) {
+			const parent = getDomProperty(node, "parentNode");
+			if (!parent) continue;
+			let clones;
+			if (i === nodes.length - 1) clones = others;
+			else clones = clone$1(others, {
+				events: true,
+				data: true,
+				animations: true
+			});
+			for (const clone of clones) insertNode(parent, clone, node);
+		}
+	}
+	/**
+	* Inserts each node after each other node.
+	* @param {NodeInput} selector The input node(s), or a query selector or HTML string.
+	* @param {NodeInput} otherSelector The other node(s), or a query selector string.
+	*/
+	function insertAfter$1(selector, otherSelector) {
+		after$1(otherSelector, selector);
+	}
+	/**
+	* Inserts each node before each other node.
+	* @param {NodeInput} selector The input node(s), or a query selector or HTML string.
+	* @param {NodeInput} otherSelector The other node(s), or a query selector string.
+	*/
+	function insertBefore$1(selector, otherSelector) {
+		before$1(otherSelector, selector);
+	}
+	/**
+	* Prepends each other node to each node.
+	* @param {NodeInput} selector The input node(s), or a query selector string.
+	* @param {NodeInput} otherSelector The other node(s), or a query selector or HTML string.
+	*/
+	function prepend$1(selector, otherSelector) {
+		const nodes = parseNodes(selector, {
+			fragment: true,
+			shadow: true,
+			document: true
+		});
+		const others = parseNodes(otherSelector, {
+			node: true,
+			fragment: true,
+			html: true
+		}).reverse();
+		for (const [i, node] of nodes.entries()) {
+			let clones;
+			if (i === nodes.length - 1) clones = others;
+			else clones = clone$1(others, {
+				events: true,
+				data: true,
+				animations: true
+			});
+			for (const clone of clones) insertNode(node, clone, getDomProperty(node, "firstChild"));
+		}
+	}
+	/**
+	* Prepends each node to each other node.
+	* @param {NodeInput} selector The input node(s), or a query selector or HTML string.
+	* @param {NodeInput} otherSelector The other node(s), or a query selector string.
+	*/
+	function prependTo$1(selector, otherSelector) {
+		prepend$1(otherSelector, selector);
+	}
+
 // src/query/manipulation/move.js
 /** @import { NodeInput } from '../../helpers.js'; */
 	/** @import QuerySet from '../query-set.js'; */
@@ -5368,6 +5230,118 @@
 	function prependTo(otherSelector) {
 		prependTo$1(this, otherSelector);
 		return this;
+	}
+
+// src/manipulation/wrap.js
+/** @import { NodeFilterInput } from '../filters.js'; */
+	/** @import { NodeInput } from '../helpers.js'; */
+	/**
+	* Unwraps each node.
+	* @param {NodeInput} selector The input node(s), or a query selector string.
+	* @param {NodeFilterInput} [nodeFilter] The filter node(s), a query selector string or custom filter function.
+	*/
+	function unwrap$1(selector, nodeFilter) {
+		const nodes = parseNodes(selector, { node: true });
+		nodeFilter = parseFilter(nodeFilter);
+		const parents = [];
+		for (const node of nodes) {
+			const parent = getDomProperty(node, "parentNode");
+			if (!parent || !getDomProperty(parent, "parentNode")) continue;
+			if (parents.includes(parent)) continue;
+			if (!nodeFilter(parent)) continue;
+			parents.push(parent);
+		}
+		for (const parent of parents) {
+			const outerParent = getDomProperty(parent, "parentNode");
+			if (!outerParent) continue;
+			const children = merge([], getDomProperty(parent, "childNodes"));
+			for (const child of children) callDomMethod(outerParent, "insertBefore", child, parent);
+		}
+		remove$1(parents);
+	}
+	/**
+	* Wraps each nodes with other nodes.
+	* @param {NodeInput} selector The input node(s), or a query selector string.
+	* @param {NodeInput} otherSelector The other node(s), or a query selector or HTML string.
+	*/
+	function wrap$1(selector, otherSelector) {
+		const nodes = parseNodes(selector, { node: true });
+		const others = parseNodes(otherSelector, {
+			fragment: true,
+			html: true
+		});
+		for (const node of nodes) {
+			const parent = getDomProperty(node, "parentNode");
+			if (!parent) continue;
+			const clones = clone$1(others, {
+				events: true,
+				data: true,
+				animations: true
+			});
+			const firstClone = clones[0];
+			const firstCloneNode = isFragment(firstClone) ? getDomProperty(firstClone, "firstElementChild") : firstClone;
+			if (!firstCloneNode) continue;
+			const deepest = getWrapTarget(firstCloneNode);
+			for (const clone of clones) callDomMethod(parent, "insertBefore", clone, node);
+			callDomMethod(deepest, "insertBefore", node, null);
+		}
+	}
+	/**
+	* Wraps all nodes with other nodes.
+	* @param {NodeInput} selector The input node(s), or a query selector string.
+	* @param {NodeInput} otherSelector The other node(s), or a query selector or HTML string.
+	*/
+	function wrapAll$1(selector, otherSelector) {
+		const nodes = parseNodes(selector, { node: true });
+		const others = parseNodes(otherSelector, {
+			fragment: true,
+			html: true
+		});
+		const clones = clone$1(others, {
+			events: true,
+			data: true,
+			animations: true
+		});
+		const firstNode = nodes[0];
+		if (!firstNode) return;
+		const parent = getDomProperty(firstNode, "parentNode");
+		if (!parent) return;
+		const firstClone = clones[0];
+		const firstCloneNode = isFragment(firstClone) ? getDomProperty(firstClone, "firstElementChild") : firstClone;
+		if (!firstCloneNode) return;
+		const deepest = getWrapTarget(firstCloneNode);
+		for (const clone of clones) callDomMethod(parent, "insertBefore", clone, firstNode);
+		for (const node of nodes) callDomMethod(deepest, "insertBefore", node, null);
+	}
+	/**
+	* Wraps the contents of each node with other nodes.
+	* @param {NodeInput} selector The input node(s), or a query selector string.
+	* @param {NodeInput} otherSelector The other node(s), or a query selector or HTML string.
+	*/
+	function wrapInner$1(selector, otherSelector) {
+		const nodes = parseNodes(selector, {
+			node: true,
+			fragment: true,
+			shadow: true
+		});
+		const others = parseNodes(otherSelector, {
+			fragment: true,
+			html: true
+		});
+		for (const node of nodes) {
+			const children = merge([], getDomProperty(node, "childNodes"));
+			const clones = clone$1(others, {
+				events: true,
+				data: true,
+				animations: true
+			});
+			const firstClone = clones[0];
+			const firstCloneNode = isFragment(firstClone) ? getDomProperty(firstClone, "firstElementChild") : firstClone;
+			if (!firstCloneNode) continue;
+			const deepest = getWrapTarget(firstCloneNode);
+			for (const clone of clones) callDomMethod(node, "insertBefore", clone, null);
+			for (const child of children) callDomMethod(deepest, "insertBefore", child, null);
+		}
 	}
 
 // src/query/manipulation/wrap.js
@@ -7392,6 +7366,30 @@
 		return new query_set_default(node ? [node] : []);
 	}
 
+// src/globals.js
+	var previousDollar;
+	var registeredWindow;
+	/**
+	* Restores the previous $ if fQuery still owns it.
+	*/
+	function noConflict() {
+		if (registeredWindow?.$ === query) registeredWindow.$ = previousDollar;
+		registeredWindow = null;
+		previousDollar = void 0;
+	}
+	/**
+	* Installs the browser aliases, preserving an existing fQuery namespace.
+	*/
+	function registerGlobals() {
+		const window = getWindow();
+		if (!("fQuery" in window)) window.fQuery = query;
+		if (window.$ !== query) {
+			registeredWindow = window;
+			previousDollar = window.$;
+			window.$ = query;
+		}
+	}
+
 // src/scripts/scripts.js
 /** @typedef {Record<string, *>} ScriptAttributes */
 	/** @typedef {string|ScriptAttributes} ScriptSource */
@@ -7708,6 +7706,7 @@
 		queue: queue$1,
 		ready,
 		rect: rect$1,
+		registerGlobals,
 		remove: remove$1,
 		removeAttribute: removeAttribute$1,
 		removeClass: removeClass$1,
@@ -7782,9 +7781,23 @@
 	var fquery_default = query;
 
 // src/index.js
-	var register = (window, document) => registerGlobals(window, document, fquery_default);
-	var src_default = isWindow(globalThis) ? register(globalThis) : register;
+/**
+	* Initializes the DOM context without installing browser globals.
+	* @param {Window} window The window to use.
+	* @param {Document} [document] The document context.
+	* @returns {typeof $} The configured query function.
+	*/
+	function initialize(window, document) {
+		setWindow(window);
+		setContext(document || window.document);
+		return fquery_default;
+	}
+	var src_default = isWindow(globalThis) ? initialize(globalThis) : initialize;
 
-return src_default;
+// src/browser.js
+	if (isWindow(globalThis)) src_default.registerGlobals();
+	var browser_default = src_default;
+
+return browser_default;
 });
 //# sourceMappingURL=fquery.js.map

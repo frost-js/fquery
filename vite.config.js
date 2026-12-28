@@ -7,7 +7,7 @@ export default defineConfig(({ mode }) => {
         build: {
             emptyOutDir: !isUmd,
             lib: {
-                entry: 'src/index.js',
+                entry: isUmd ? 'src/browser.js' : 'src/index.js',
                 name: 'fQuery',
             },
             minify: false,

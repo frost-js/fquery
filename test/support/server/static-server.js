@@ -7,6 +7,9 @@ const javaScript = 'text/javascript; charset=utf-8';
 
 const routes = new Map([
     ['/', { contentType: html, file: new URL('../app/index.html', import.meta.url) }],
+    ['/modules', { contentType: html, file: new URL('../app/modules.html', import.meta.url) }],
+    ['/assets/core.esm.js', { contentType: javaScript, file: new URL(import.meta.resolve('@fr0st/core')) }],
+    ['/assets/fquery.esm.js', { contentType: javaScript, file: new URL('../../../dist/fquery.esm.js', import.meta.url) }],
     ['/assets/fquery.js', { contentType: javaScript, file: new URL('../../../dist/fquery.js', import.meta.url) }],
     ['/assets/mock-xml-http-request.js', { contentType: javaScript, file: new URL('../assets/mock-xml-http-request.js', import.meta.url) }],
     ['/assets/test.js', { contentType: javaScript, file: new URL('../assets/test.js', import.meta.url) }],
