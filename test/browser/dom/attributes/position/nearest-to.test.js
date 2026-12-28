@@ -4,16 +4,16 @@ import { expect, test } from '#test';
 test.describe('#nearestTo', () => {
     test.beforeEach(setup);
 
-    test('returns the measured rectangle on request and preserves empty results', async ({ page }) => {
+    test('nearestToWithRect returns the measured rectangle and preserves empty results', async ({ page }) => {
         const state = await page.evaluate(() => {
             const node = document.getElementById('test1');
             const { x, y } = $.center(node);
-            const { node: match, rect } = $.nearestTo('div', x, y, { withRect: true });
+            const { node: match, rect } = $.nearestToWithRect('div', x, y);
             return [
                 match === node,
                 rect.left + rect.width / 2 === x,
                 rect.top + rect.height / 2 === y,
-                $.nearestTo([], x, y, { withRect: true }) === undefined,
+                $.nearestToWithRect([], x, y) === undefined,
             ];
         });
         expect(state).toEqual([true, true, true, true]);

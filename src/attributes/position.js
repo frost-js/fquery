@@ -172,14 +172,26 @@ export function distToNode(selector, otherSelector) {
 }
 
 /**
- * Gets the nearest node to a point, optionally retaining its measured bounds.
- * @param {ElementInput} selector The input node(s), or a query selector string.
+ * Gets the nearest node to a point.
+ * @param {ElementInput} selector The candidate nodes.
  * @param {number} x The X co-ordinate.
  * @param {number} y The Y co-ordinate.
- * @param {OffsetOptions & {withRect?: boolean}} [options] Include the rectangle with the result when requested.
- * @returns {Element|{node: Element, rect: DOMRect}|undefined} The nearest match, if any.
+ * @param {OffsetOptions} [options] The positioning options.
+ * @returns {Element|undefined} The nearest node, if any.
  */
-export function nearestTo(selector, x, y, { offset = false, withRect = false } = {}) {
+export function nearestTo(selector, x, y, options) {
+    return nearestToWithRect(selector, x, y, options)?.node;
+}
+
+/**
+ * Gets the nearest node and the rectangle measured during the search.
+ * @param {ElementInput} selector The candidate nodes.
+ * @param {number} x The X co-ordinate.
+ * @param {number} y The Y co-ordinate.
+ * @param {OffsetOptions} [options] The positioning options.
+ * @returns {{node: Element, rect: DOMRect}|undefined} The nearest match, if any.
+ */
+export function nearestToWithRect(selector, x, y, { offset = false } = {}) {
     let closest;
     let bounds;
     let closestDistance = Infinity;
@@ -197,7 +209,7 @@ export function nearestTo(selector, x, y, { offset = false, withRect = false } =
         }
     }
 
-    return withRect && closest ? { node: closest, rect: bounds } : closest;
+    return closest ? { node: closest, rect: bounds } : undefined;
 }
 
 /**

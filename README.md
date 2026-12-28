@@ -297,7 +297,7 @@ The static form is `$.setStyleLock(selector, property, value, options?)`. Use `r
 - `rect({ offset? })`: return the bounding rectangle.
 - `constrain(containerSelector)`: keep nodes within a container.
 - `distTo(x, y, { offset? })` / `distToNode(otherSelector)`: calculate distances.
-- `$.nearestTo(nodes, x, y, { withRect: true })` returns the matched `{ node, rect }` from one measurement pass, or `undefined` for an empty set.
+- `$.nearestToWithRect(nodes, x, y, { offset? })` returns the matched `{ node, rect }` from one measurement pass, or `undefined` for an empty set.
 - `nearestTo(x, y, { offset? })` / `nearestToNode(otherSelector)`: return the nearest node.
 - `percentX(x, { offset?, clamp? })` / `percentY(y, { offset?, clamp? })`: convert a coordinate to a percentage of the node.
 - `getScrollX()` / `getScrollY()`: read scroll coordinates.

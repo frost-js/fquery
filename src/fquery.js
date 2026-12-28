@@ -7,7 +7,7 @@ import Animation from './animation/animation.js';
 import { dropIn, dropOut, fadeIn, fadeOut, rotateIn, rotateOut, slideIn, slideOut, squeezeIn, squeezeOut } from './animation/animations.js';
 import { getAttribute, getDataset, getHtml, getProperty, getSelectedValues, getText, getValue, removeAttribute, removeDataset, removeProperty, setAttribute, setDataset, setHtml, setProperty, setSelectedValues, setText, setValue } from './attributes/attributes.js';
 import { cloneData, getData, removeData, setData } from './attributes/data.js';
-import { center, constrain, distTo, distToNode, nearestTo, nearestToNode, percentX, percentY, position, rect } from './attributes/position.js';
+import { center, constrain, distTo, distToNode, nearestTo, nearestToNode, nearestToWithRect, percentX, percentY, position, rect } from './attributes/position.js';
 import { getScrollX, getScrollY, setScroll, setScrollX, setScrollY } from './attributes/scroll.js';
 import { height, width } from './attributes/size.js';
 import { setStyleLock } from './attributes/style-locks.js';
@@ -159,6 +159,7 @@ Object.assign(query, {
     mouseDragFactory,
     nearestTo,
     nearestToNode,
+    nearestToWithRect,
     next,
     nextAll,
     noConflict,
